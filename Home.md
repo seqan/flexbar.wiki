@@ -94,54 +94,49 @@ Further, parameters barcode-trim-end and adapter-trim-end are important. These o
 The following illustrations explain the five different modes. When a barcode or adapter aligns in agreement with the threshold and min-overlap, it could still be rejected due to restriction by trim-end mode. <span style="color:#FF0000">Red</span> indicates a non-valid match and no removal of sequence from the read. <span style="color:#4876FF">Blue</span> indicates removal of corresponding read sequence. <span style="color:#4CBB17">Green</span> highlights the remaining sequence of the read after removal. The aligned barcode or adapter sequence is depicted by Xs.
 
 ANY mode: longer side of read remains after removal of overlap
-<code>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACGTAGCCGTACT
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">---------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">-------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">----</span><span style="color:#4876FF">XXXXXX---</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">-------</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">---------</span>
-</code>
+
+        ACGTAGCCGTACT
+        ---------XXXXXX
+        -------XXXXXX
+        ----XXXXXX---
+        XXXXXX-------
+      XXXXXX---------
 
 RIGHT mode: left part remains after removal, align >= read start
-<code>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACGTAGCCGTACT
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">---------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">-------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">----</span><span style="color:#4876FF">XXXXXX---</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX-------</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#FF0000">XXXXXX---------</span>
-</code>
+
+        ACGTAGCCGTACT
+        ---------XXXXXX
+        -------XXXXXX
+        ----XXXXXX---
+        XXXXXX-------
+      XXXXXX---------
 
 LEFT mode: right side remains after removal, align <= read end
-<code>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACGTAGCCGTACT
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#FF0000">---------XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">-------XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">----XXXXXX</span><span style="color:#4CBB17">---</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">-------</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">---------</span>
-</code>
+
+        ACGTAGCCGTACT
+        ---------XXXXXX
+        -------XXXXXX
+        ----XXXXXX---
+        XXXXXX-------
+      XXXXXX---------
 
 RIGHT_TAIL mode: consider only last n bases of reads in alignment (default: barcode or adapter length)
-<code>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACGTAGCCGTACT
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">---------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4CBB17">-------</span><span style="color:#4876FF">XXXXXX</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#FF0000">----XXXXXX---
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XXXXXX-------
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XXXXXX---------</span>
-</code>
+
+        ACGTAGCCGTACT
+        ---------XXXXXX
+        -------XXXXXX
+        ----XXXXXX---
+        XXXXXX-------
+      XXXXXX---------
 
 LEFT_TAIL mode: use only first n bases, see also tail-length options (default: barcode or adapter length)
-<code>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACGTAGCCGTACT
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#FF0000">---------XXXXXX
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-------XXXXXX
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;----XXXXXX---</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">-------</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4876FF">XXXXXX</span><span style="color:#4CBB17">---------</span>
-</code>
+
+        ACGTAGCCGTACT
+        ---------XXXXXX
+        -------XXXXXX
+        ----XXXXXX---
+        XXXXXX-------
+      XXXXXX--------- 
 
 Options barcode-tail-length and adapter-tail-length can be used to modify the length of the tail mode region to be considered.
 
