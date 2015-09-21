@@ -1,4 +1,3 @@
-## Program options
 Usage of Flexbar version 2.4 on command-line:
 
         flexbar -r reads [-t target] [-b barcodes] [-a adapters] [options]
