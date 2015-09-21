@@ -3,8 +3,8 @@
 Flexbar is a software to preprocess high-throughput sequencing data efficiently. It demultiplexes barcoded runs and removes adapter sequences. Moreover, trimming and filtering features are provided. Flexbar increases mapping rates and improves genome and transcriptome assemblies. It supports next-generation sequencing data from Illumina, Roche 454, and the SOLiD platform. Recognition is based on exact overlap sequence alignment.
 
 ## Processing steps
-The following series of preprocessing steps is conducted by Flexbar.
-In standard settings, only steps 1 and 7 are active per default.
+The following series of preprocessing steps is conducted by Flexbar.  
+In standard settings, only step 1 and 7 are active.
 
 1. Filtering reads with uncalled bases
 2. Trimming of bases on left or right end
