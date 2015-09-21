@@ -4,3 +4,23 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 
 Refer to the [manual](https://github.com/seqan/flexbar/wiki/Manual) or contact [jtroehr](https://github.com/jtroehr) for support with this SeqAn application.
 
+### Program features
+
+* Demultiplexing of barcoded sequencing runs
+* Detection and removal of adapter sequences
+* Exact global alignment with free end-gaps
+* Paired reads and separate barcode reads
+* Wildcard N for barcodes and adapters
+* Basic read filtering and trimming features
+* Compressed input and output file support
+* Extensive logging features, e.g. alignments
+* Galaxy tool definition available in Tool Shed
+* Multithreaded computation based on TBB library
+* Sequence analysis based on SeqAn library
+
+### Reference
+
+Matthias Dodt, Johannes T. Roehr, Rina Ahmed, Christoph Dieterich: Flexbar — flexible barcode and adapter processing for next-generation sequencing platforms. Biology 2012, 1(3):895-905.
+
+See article on [PubMed](http://www.ncbi.nlm.nih.gov/pubmed/24832523).
+
