@@ -22,7 +22,7 @@ In standard settings, only steps 1 and 7 are active per default.
 
 Usage of Flexbar on command line:
 
-		flexbar -r reads [-f format] [-t target] [-b barcodes] [-a adapters] [options]
+	flexbar -r reads [-f format] [-t target] [-b barcodes] [-a adapters] [options]
 
 ### Input reads file
 Only a fasta or fastq file with sequencing reads is required as input. Files that are compressed with gzip or bzip2 are supported and should have the gz or bz2 file ending. Reads can also be passed via standard input using a minus sign "-" as reads file. Color-space reads in csfasta/q format can be used by setting option c in addition.
@@ -51,43 +51,43 @@ To separate reads based on barcodes or to remove adapters from sequencing reads,
 
 The wildcard character 'N' can be used in barcodes and adapters to virtually match all characters in letter space. It does not work for reads in color-space format. Run Flexbar for removal of adapters, for example with 4 threads for parallel computation:
 
-		flexbar -r reads.fastq -a adapters.fasta -n 4
+	flexbar -r reads.fastq -a adapters.fasta -n 4
 
 Flexbar aligns each read from file.fastq to the adapter sequences found in adapters.fasta one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal. In case of reads in color-space format, barcodes and adapters are automatically converted from letter-space. Color-space reads typically begin with an artificial starting reference base and a first transition T1. The first two characters are not taken into account during alignment. The output will contain the first two characters again. This is necessary to allow an overlap of the adapter sequence and the read start.
 
 ### Paired reads
 Flexbar processes paired reads and outputs consistent read files after processing. If single reads are left over, they can be written to an extra file. To use paired reads, specify two input files that are in correct order for paired reads:
 
-		flexbar -r s_1_1.fastq -p s_1_2.fastq [options]
+	flexbar -r s_1_1.fastq -p s_1_2.fastq [options]
 
 Output files output_1.fastq and output_2.fastq that contain processed reads are created.
 
 ### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
 
-		flexbar -r barcoded_reads.fastq -b barcodes.fasta -t output [options]
+	flexbar -r barcoded_reads.fastq -b barcodes.fasta -t output [options]
 
 This generates several output files for each barcode being contained in the barcode fasta file, where fasta tags are used in filename. Unassigned reads are not part of the output per default. The switch barcode-unassigned changes this behaviour and leads to the generation of separate output files for unassigned reads.
 
-	 output_barcodeA.fastq
-	 output_barcodeB.fastq ...
+	output_barcodeA.fastq
+	output_barcodeB.fastq ...
 
 ### Separate barcode reads
 Illumina produces two output files for single barcoded and three for paired-end barcoded runs:
 
-	 s_1.fastq - containing sequencing reads (1st read of the pair)
-	 s_2.fastq - separate barcode reads
-	 s_3.fastq - containing 2nd read of the pair (optional)
+	s_1.fastq - containing sequencing reads (1st read of the pair)
+	s_2.fastq - separate barcode reads
+	s_3.fastq - containing 2nd read of the pair (optional)
 
 Run Flexbar with these files:
 
-		flexbar -r s_1.fastq -p s_3.fastq -b barcodes.fasta -br s_2.fastq -t output
+	flexbar -r s_1.fastq -p s_3.fastq -b barcodes.fasta -br s_2.fastq -t output
 
 For each barcode several output files are generated:
 
-	 output_barcodeA_1.fastq (s_1.fastq reads with barcode A)
-	 output_barcodeA_2.fastq (s_3.fastq reads with barcode A)
-	 output_barcodeB_1.fastq ...
+	output_barcodeA_1.fastq (s_1.fastq reads with barcode A)
+	output_barcodeA_2.fastq (s_3.fastq reads with barcode A)
+	output_barcodeB_1.fastq ...
 
 ## Detection parameters
 Parameters for detection and removal of barcodes as well as adapters:
@@ -152,7 +152,7 @@ Options barcode-tail-length and adapter-tail-length can be used to modify the le
 ### Min-overlap
 The minimum required overlap for barcodes is set to their length per default and to one base-pair for adapters. It can be a drawback to set the min-overlap parameter to high, if adapter sequences are mostly located at the end of reads. Therefore Flexbar uses a very low default value. Run for example:
 
-		flexbar -r test.fasta -a adapters.fasta -ao 5 -l ALL
+	flexbar -r test.fasta -a adapters.fasta -ao 5 -l ALL
 
 Assume a simple adapter like AAAAAA and a min-overlap of 5. The adapter would be recognized in the following read:
 
@@ -175,12 +175,12 @@ The threshold parameters specifies how many mismatches and indels are allowed fo
 
 We have 1 mismatches in 6 bases. If we select an adapter-threshold of 1 error per 10 bases, only 0.6 errors are allowed per 6 bases (the overlap). The adapter is not removed. By increasing the threshold to 2 we allow 1.2 errors per 6 bases and therefore the adapter gets removed. For min-overlap we choose 6 or lower. Otherwise the adapter never gets removed.
 
-		flexbar -r test.fasta -a adapters.fasta -at 2 -ao 6 -l ALL
+	flexbar -r test.fasta -a adapters.fasta -at 2 -ao 6 -l ALL
 
 ### Alignment scoring
 The alignment scoring scheme can be adjusted for detection of barcodes and adapters separately. This includes match, mismatch and gap scores. For example, it could make sense to specify a larger score for gaps, when the data's sequencing platform has high indel error rates. See program options section for information on how to set them for barcodes or adapters. If the gap score is set to a value of -4 for example, it means that a gap's score corresponds to 4 mismatches and can be compensated by 4 matches:
 
-		flexbar -r test.fasta -a adapters.fasta --adapter-gap -4
+	flexbar -r test.fasta -a adapters.fasta --adapter-gap -4
 
 
 ## Filtering and trimming
@@ -189,27 +189,27 @@ Flexbar provides several basic read filtering and trimming features.
 ### Filtering uncalled bases
 In the first step, reads that contain more uncalled bases than specified are discarded. These reads are not included in further processing steps and the output. Per default not a single uncalled base is allowed. For example, to allow not more than 2 uncalled bases per read, run:
 
-		flexbar -r reads.fastq --max-uncalled 2
+	flexbar -r reads.fastq --max-uncalled 2
 
 ### Trimming of read ends
 Trimming a fixed number of bases at left and right read ends is the next step, which is not performed with standard settings. For example, to trim 5 bases at the left side of reads:
 
-		flexbar -r reads.fastq --pre-trim-left 5
+	flexbar -r reads.fastq --pre-trim-left 5
 
 ### Quality based trimming
 The trimming step based on phred quality values helps to deal with higher error rates towards the end of reads. For example, to trim the 3' end until quality offset value 30 (corresponding to 63 in sanger format) or higher is reached, specify:
 
-		flexbar -f fastq-sanger -r reads.fastq --pre-trim-phred 30
+	flexbar -f fastq-sanger -r reads.fastq --pre-trim-phred 30
 
 ### Trimming to read length
 Reads can be trimmed to a certain length by cutting the right side. This step comes after barcoding and adapter removal. It is suited for cases where tools in the downstream analysis require a maximal or even an exact length of reads. For example, to cut the rigth side of reads such that reads are not longer than 50 bases, issue the following command:
 
-		flexbar -r reads.fastq --post-trim-length 50
+	flexbar -r reads.fastq --post-trim-length 50
 
 ### Filtering short reads
 There are many applications of sequencing data in which reads cannot be processed if they are too short. Therefore, we support filtering of reads based on their length. For example to discard reads that are shorter than 50 base pairs, set the minimal read length to this number. To make sure that reads have exactly a certain length, use the post-trim-length option in addition:
 
-		flexbar -r reads.fastq --post-trim-length 50 --min-read-length 50
+	flexbar -r reads.fastq --post-trim-length 50 --min-read-length 50
 
 
 ## Output selection
@@ -231,7 +231,7 @@ Flexbar serves logging and read tagging features for inspection of alignments, a
 ### Logging alignments
 Print the optimal sequence alignment for each read and the barcode or adapter with maximal score if it is valid. Choose either to view all such valid alignmnets (ALL) or only those being used for read modification by sequence removal (MOD). A third option (TAB) can be selected for tabular output of alignment statistics. Usage example:
 
-		flexbar -r reads.fastq --log-level ALL
+	flexbar -r reads.fastq --log-level ALL
 
 ### Random sequence tags
 Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the random-tags option, and the character N at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions with N are extracted and get subsequently appended to the read name, separated by underscore.
