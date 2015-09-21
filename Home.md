@@ -22,7 +22,7 @@ In standard settings, only steps 1 and 7 are active per default.
 
 Usage of Flexbar on command line:
 
-	flexbar -r reads [-f format] [-t target] [-b barcodes] [-a adapters] [options]
+	flexbar -r reads [-t target] [-b barcodes] [-a adapters] [options]
 
 ### Input reads file
 Only a fasta or fastq file with sequencing reads is required as input. Files that are compressed with gzip or bzip2 are supported and should have the gz or bz2 file ending. Reads can also be passed via standard input using a minus sign "-" as reads file. Color-space reads in csfasta/q format can be used by setting option c in addition.
@@ -44,10 +44,10 @@ The prefix of target file names or paths can be set with the target option. For 
 ### Barcodes and adapters
 To separate reads based on barcodes or to remove adapters from sequencing reads, specify barcodes or adapter(s). Create a fasta file containing barcodes or adapter sequences to be detected. Tag names (e.g. adapter1) can be chosen freely:
 
-     >adapter1
-     TCGATTACGT
-     >adapter2
-     GGTAGTACGCTA
+	>adapter1
+	TCGATTACGT
+	>adapter2
+	GGTAGTACGCTA
 
 The wildcard character 'N' can be used in barcodes and adapters to virtually match all characters in letter space. It does not work for reads in color-space format. Run Flexbar for removal of adapters, for example with 4 threads for parallel computation:
 
