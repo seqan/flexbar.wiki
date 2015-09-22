@@ -1,8 +1,11 @@
 ## Flexbar — flexible barcode and adapter removal
 
-The program Flexbar preprocesses high-throughput sequencing data efficiently. It demultiplexes barcoded runs and removes adapter sequences. Moreover, trimming and filtering features are provided. Flexbar increases read mapping rates and improves genome as well as transcriptome assemblies. It supports next-generation sequencing data in fasta/q and csfasta/q format from Illumina, Roche 454, and the SOLiD platform.
+The program Flexbar preprocesses high-throughput sequencing data efficiently. It demultiplexes barcoded runs and removes adapter sequences. Moreover, trimming and filtering features are provided. Flexbar increases read mapping rates and improves genome as well as transcriptome assemblies. It supports next-generation sequencing data in fasta and fastq format from Illumina and the Roche 454 platform.
 
-Refer to the [manual](https://github.com/seqan/flexbar/wiki/Manual) or contact [jtroehr](https://github.com/jtroehr) for support with this SeqAn application.
+* Flexbar [manual](https://github.com/seqan/flexbar/wiki/Manual)
+* Program [options](https://github.com/seqan/flexbar/wiki/Options)
+* Contact [jtroehr](https://github.com/jtroehr) for support
+* View other [SeqAn](https://github.com/seqan) repositories
 
 ### Program features
 
