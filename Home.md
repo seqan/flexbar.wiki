@@ -4,7 +4,7 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 
 * Flexbar [manual](https://github.com/seqan/flexbar/wiki/Manual)
 * Program [options](https://github.com/seqan/flexbar/wiki/Options)
-* Setup [instructions](https://github.com/seqan/flexbar)
+* Download and [setup](https://github.com/seqan/flexbar#download)
 * Contact [jtroehr](https://github.com/jtroehr) for support
 * View other [SeqAn](https://github.com/seqan) repositories
 
