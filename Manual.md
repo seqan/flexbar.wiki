@@ -93,13 +93,6 @@ ANY mode: longer side of read remains after removal of overlap
 
 ![ANY mode image](images/mode_any.png)
 
-        <!-- ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX--------- -->
-
 RIGHT mode: left part remains after removal, align >= read start
 
 ![RIGHT mode image](images/mode_right.png)
