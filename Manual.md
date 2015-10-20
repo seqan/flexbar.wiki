@@ -91,7 +91,7 @@ The following illustrations explain the five different modes. When a barcode or 
 
 ANY mode: longer side of read remains after removal of overlap
 
-	![ANY mode image](images/mode_any.png)
+   ![ANY mode image](images/mode_any.png)
 
 RIGHT mode: left part remains after removal, align >= read start
 
