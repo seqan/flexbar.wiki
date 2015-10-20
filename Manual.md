@@ -93,48 +93,56 @@ ANY mode: longer side of read remains after removal of overlap
 
 ![ANY mode image](images/mode_any.png)
 
-        ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX---------
+//        ACGTAGCCGTACT
+//        ---------XXXXXX
+//        -------XXXXXX
+//        ----XXXXXX---
+//        XXXXXX-------
+//      XXXXXX---------
 
 RIGHT mode: left part remains after removal, align >= read start
 
-        ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX---------
+![RIGHT mode image](images/mode_right.png)
+
+//        ACGTAGCCGTACT
+//        ---------XXXXXX
+//        -------XXXXXX
+//        ----XXXXXX---
+//        XXXXXX-------
+//      XXXXXX---------
 
 LEFT mode: right side remains after removal, align <= read end
 
-        ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX---------
+![LEFT mode image](images/mode_left.png)
+
+//        ACGTAGCCGTACT
+//        ---------XXXXXX
+//        -------XXXXXX
+//        ----XXXXXX---
+//        XXXXXX-------
+//      XXXXXX---------
 
 RIGHT_TAIL mode: consider only last n bases of reads in alignment (default: barcode or adapter length)
 
-        ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX---------
+![RIGHT_TAIL mode image](images/mode_right_tail.png)
+
+//        ACGTAGCCGTACT
+//        ---------XXXXXX
+//        -------XXXXXX
+//        ----XXXXXX---
+//        XXXXXX-------
+//      XXXXXX---------
 
 LEFT_TAIL mode: use only first n bases, see also tail-length options (default: barcode or adapter length)
 
-        ACGTAGCCGTACT
-        ---------XXXXXX
-        -------XXXXXX
-        ----XXXXXX---
-        XXXXXX-------
-      XXXXXX--------- 
+![LEFT_TAIL mode image](images/mode_left_tail.png)
+
+//        ACGTAGCCGTACT
+//        ---------XXXXXX
+//        -------XXXXXX
+//        ----XXXXXX---
+//        XXXXXX-------
+//      XXXXXX--------- 
 
 Options barcode-tail-length and adapter-tail-length can be used to modify the length of the tail mode region to be considered.
 
