@@ -91,6 +91,8 @@ The following illustrations explain the five different modes. When a barcode or 
 
 ANY mode: longer side of read remains after removal of overlap
 
+![ANY mode image](images/mode_any.png)
+
         ACGTAGCCGTACT
         ---------XXXXXX
         -------XXXXXX
