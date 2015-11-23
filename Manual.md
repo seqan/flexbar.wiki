@@ -181,7 +181,7 @@ The option fasta-output forces non-quality file formats fasta and csfasta for ou
 Ouput files of reads can be directly compressed by Flexbar with gzip or bzip2. The gz and bz2 file ending is used for compressed output files. Specify GZ or BZ2 with option zip-output to enable this feature.
 
 ### Standard output
-It is possible to send unpaired reads to standard output instead of files by setting option stdout-reads. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file, named by target and the ending out. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore.
+It is possible to send unpaired reads to standard output instead of files by setting option stdout-reads. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file, named by target and the ending out. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
 
 ### Single read output
 While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The single-reads option can be used to write these long enough single reads to separate files without loosing consistency for paired read output.
