@@ -2,12 +2,12 @@
 
 The program Flexbar preprocesses high-throughput sequencing data efficiently. It demultiplexes barcoded runs and removes adapter sequences. Moreover, trimming and filtering features are provided. Flexbar increases read mapping rates and improves genome and transcriptome assemblies. It supports next-generation sequencing data in fasta and fastq format, e.g. from Illumina and the Roche 454 platform.
 
-* Flexbar [manual](https://github.com/seqan/flexbar/wiki/Manual)
-* Program [options](https://github.com/seqan/flexbar/wiki/Options)
-* Download and [setup](https://github.com/seqan/flexbar#download)
-* Galaxy tool [page](https://toolshed.g2.bx.psu.edu/view/jtilman/flexbar)
-* Contact [jtroehr](https://github.com/jtroehr) for support
-* View other [SeqAn](https://github.com/seqan) repositories
+* [Flexbar manual](https://github.com/seqan/flexbar/wiki/Manual)
+* [Program options](https://github.com/seqan/flexbar/wiki/Options)
+* [Download and setup](https://github.com/seqan/flexbar#download)
+* [Galaxy tool page](https://toolshed.g2.bx.psu.edu/view/jtilman/flexbar)
+* [Contact jtroehr for support](https://github.com/jtroehr)
+* [View other SeqAn repositories](https://github.com/seqan)
 
 ### Program features
 
