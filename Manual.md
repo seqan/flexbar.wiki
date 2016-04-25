@@ -11,6 +11,7 @@ Only step 1 and 8 are active in standard settings.
 7. Trimming of reads to certain length from right
 8. Filtering short sequencing reads
 
+
 ## Usage of Flexbar 2.7
 
 Program usage on command-line:
@@ -72,6 +73,7 @@ For each barcode several output files are generated:
 		flexbarOut_barcodeA_2.fastq   (reads_3.fastq with barcode A)
 		flexbarOut_barcodeB_1.fastq   (etc.)
 		...
+
 
 ## Detection parameters
 Parameters for detection and removal of barcodes as well as adapters:
@@ -167,7 +169,8 @@ The trimming step based on phred quality values helps to deal with higher error 
 		flexbar -r reads.fastq -q TAIL -qf i1.8 -qt 30
 
 ### Quality format
-For quality based trimming of reads, choose the quality score format of the `fastq` file. Supported quality scalings are:
+For quality based trimming of reads, choose the quality score format of the `fastq` file.  
+Supported quality scalings are:
 
 * sanger
 * solexa
