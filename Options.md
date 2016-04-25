@@ -1,33 +1,31 @@
-Usage of Flexbar version 2.5 on command-line:
+Usage of Flexbar version 2.7 on command-line:
 
-    flexbar -r reads [-t target] [-b barcodes] [-a adapters] [options]
+    flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 Information on software:
 
     -h, --help
-          Displays this help message.
-    --version
-          Display version information
-    -H, --advanced
-          Print help with advanced options.
-    -i, --cite
+          Display the help message.
+    -hh, --full-help
+          Display the help message with advanced options.
+    -hm, --man-help
+          Print advanced options as man document.
+    -v, --versions
+          Print Flexbar and SeqAn version numbers.
+    -c, --cite
           Show program reference for citation.
 
 ### Basic parameters
-Input of read files, specification of their format and further main options:
+Input read files, output prefix name and multi-threading:
 
     -n, --threads NUM
           Number of threads to employ. Default: 1.
     -t, --target STR
-          Prefix for output file names or paths. Default: flexbar.
+          Prefix for output file names or paths. Default: flexbarOut.
     -r, --reads FILE
           Fasta/q file or stdin (-) with reads that may contain barcodes.
     -p, --reads2 FILE
           Second input file of paired reads, gz and bz2 files supported.
-    -f, --format STR
-          Quality format: sanger, solexa, i1.3, i1.5, i1.8 (illumina 1.8+).
-    -c, --color-space
-          Input in color-space format csfasta or csfastq in sanger scaling.
 
 ### Barcode detection
 Barcodes are detected, removed and guide the separation of reads:
@@ -88,26 +86,38 @@ Adapter sequences are detected and removed if criteria are met:
           Alignment gap score. Default: -6.
 
 ### Filtering and trimming
-You can filter and trim reads before and after processing barcodes and adapters:
+Filter and trim reads before and after processing barcodes and adapters:
 
     -u, --max-uncalled NUM
-          Allowed uncalled bases (N or .) for each read. Default: 0.
+          Allowed uncalled bases N for each read. Default: 0.
     -x, --pre-trim-left NUM
           Trim given number of bases on 5' read end before detection.
     -y, --pre-trim-right NUM
           Trim specified number of bases on 3' end prior to detection.
-    -q, --pre-trim-phred NUM
-          Trim 3' end until specified or higher quality reached.
     -k, --post-trim-length NUM
           Trim to specified read length from 3' end after removal.
     -m, --min-read-length NUM
           Minimum read length to remain after removal. Default: 18.
 
+### Quality-based trimming
+Trim reads based on sequence quality scores:
+
+    -q, --qtrim STR
+          Quality-based trimming mode. One of TAIL, WIN, and BWA.
+    -qf, --qtrim-format STR
+          Quality format. One of sanger, solexa, i1.3, i1.5, and i1.8.
+    -qt, --qtrim-threshold NUM
+          Minimum quality as threshold for trimming. Default: 20.
+    -qw, --qtrim-win-size NUM
+          Region size for sliding window approach. Default: 5.
+    -qa, --qtrim-post-removal
+          Perform quality-based trimming after removal steps.
+
 ### Output selection
 Select options for output file generation:
 
     -o, --fasta-output
-          Prefer non-quality format fasta or csfasta for output.
+          Prefer non-quality format fasta for output.
     -z, --zip-output STR
           Direct compression of output files. One of GZ and BZ2.
     -1, --stdout-reads
@@ -115,13 +125,17 @@ Select options for output file generation:
     -j, --length-dist
           Generate length distribution for read output files.
     -s, --single-reads
-          Write single paired reads for too short counterparts.
+          Write single reads for too short counterparts in pairs.
+    -S, --single-reads-paired
+          Write paired single reads with N for short counterparts.
 
 ### Logging and tagging
-Invoke Flexbar with --log-level ALL to print alignments or choose to tag modified reads:
+Write alignments to log file or choose read tagging options:
 
     -l, --log-level STR
           Print chosen read alignments. One of ALL, MOD, and TAB.
+    -f, --log-file
+          Always write program statistics to target log file.
     -g, --removal-tags
           Tag reads that are subject to adapter or barcode removal.
     -e, --number-tags

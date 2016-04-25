@@ -14,7 +14,7 @@ In standard settings, only step 1 and 7 are active.
 
 Usage of Flexbar on command line:
 
-		flexbar -r reads [-t target] [-b barcodes] [-a adapters] [options]
+		flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 ### Input reads file
 Only a fasta or fastq file with sequencing reads is required as input. Files that are compressed with gzip or bzip2 are supported and should have the gz or bz2 file ending. Reads can also be passed via standard input using a minus sign "-" as reads file. Color-space reads in csfasta/q format can be used by setting option c in addition.
