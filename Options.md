@@ -1,4 +1,4 @@
-Usage of Flexbar version 2.7 on command-line:
+### Usage of Flexbar 2.7 on command-line:
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
