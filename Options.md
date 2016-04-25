@@ -146,9 +146,9 @@ Write alignments to log file or choose read tagging options:
 ### Trim-end modes
 Available trim-end modes for barcodes and adapters:
 
-* ANY: longer side of read remains after removal of overlap
-* LEFT: right side remains after removal, align <= read end
-* RIGHT: left part remains after removal, align >= read start
-* LEFT_TAIL: consider first n bases of reads in alignment
-* RIGHT_TAIL: use only last n bases, see tail-length options
+* `ANY`: longer side of read remains after removal of overlap
+* `LEFT`: right side remains after removal, align <= read end
+* `RIGHT`: left part remains after removal, align >= read start
+* `LEFT_TAIL`: consider first n bases of reads in alignment
+* `RIGHT_TAIL`: use only last n bases, see tail-length options
 
