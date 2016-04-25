@@ -42,7 +42,7 @@ Flexbar processes paired reads and outputs consistent read files after processin
 
 		flexbar -r reads_1.fastq -p reads_2.fastq [options]
 
-Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` that contain processed reads are created.
+Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` with processed reads are created.
 
 ### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
@@ -81,30 +81,30 @@ The options `--barcode-trim-end` and `--adapter-trim-end` are important. They sp
 
 The following illustrations explain the five different modes. When a barcode or adapter aligns in agreement with the threshold and min-overlap, it could still be rejected due to restriction by trim-end mode. <span style="color:#FF0000">Red</span> indicates a non-valid match and no removal of sequence from the read. <span style="color:#4876FF">Blue</span> indicates removal of corresponding read sequence. <span style="color:#4CBB17">Green</span> highlights the remaining sequence of the read after removal. The aligned barcode or adapter sequence is depicted by Xs.
 
-`ANY` mode: longer side of read remains after removal of overlap
+`ANY`: longer side of read remains after removal of overlap
 
 ![](images/white_space.png) ![ANY mode image](images/mode_any.png)
 
-`RIGHT` mode: left part remains after removal, align >= read start
+`RIGHT`: left part remains after removal, align >= read start
 
 ![](images/white_space.png) ![RIGHT mode image](images/mode_right.png)
 
-`LEFT` mode: right side remains after removal, align <= read end
+`LEFT`: right side remains after removal, align <= read end
 
 ![](images/white_space.png) ![LEFT mode image](images/mode_left.png)
 
-`RIGHT_TAIL` mode: consider only last n bases of reads in alignment (default: barcode or adapter length)
+`RIGHT_TAIL`: consider only last n bases of reads in alignment (default: barcode or adapter length)
 
 ![](images/white_space.png) ![RIGHT_TAIL mode image](images/mode_right_tail.png)
 
-`LEFT_TAIL` mode: use only first n bases, see also tail-length options (default: barcode or adapter length)
+`LEFT_TAIL`: use only first n bases, see also tail-length options (default: barcode or adapter length)
 
 ![](images/white_space.png) ![LEFT_TAIL mode image](images/mode_left_tail.png)
 
 Options `--barcode-tail-length` and `--adapter-tail-length` can be used to modify the length of the tail mode region to be considered.
 
 ### Min-overlap
-The minimum required overlap for barcodes is set to their length per default and to one base-pair for adapters. It can be a drawback to set the min-overlap parameter to high, if adapter sequences are mostly located at the end of reads. Therefore Flexbar uses a very low default value. Run for example:
+The minimum required overlap for barcodes is set to their length per default and to 3 base-pairs for adapters. It can be a drawback to set `--min-overlap` too high, if adapters are mostly located at the end of reads. Therefore a very low default value is used. To change this, try for example:
 
 		flexbar -r test.fasta -a adapters.fasta -ao 5 -l ALL
 
@@ -183,7 +183,7 @@ The option `--fasta-output` forces the non-quality file format fasta for output.
 Ouput files of reads can be directly compressed by Flexbar with gzip or bzip2. The `.gz` and `.bz2` file ending is used for compressed output files. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature.
 
 ### Standard output
-It is possible to send unpaired reads to standard output instead of files by setting option stdout-reads. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file, named by target and the ending out. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
+It is possible to send unpaired reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file, named by target and the ending out. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
 
 ### Single read output
 While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output.
