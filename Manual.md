@@ -1,5 +1,5 @@
-## Processing steps
-Flexbar conducts the following series of preprocessing steps.
+### Processing steps
+Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 8 are active in standard settings.
 
 1. Filtering reads with uncalled bases
