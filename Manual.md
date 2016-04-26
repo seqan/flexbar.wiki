@@ -167,12 +167,12 @@ There are many applications of sequencing data in which reads cannot be processe
 
 
 ### Quality-based trimming
-Trimming based on phred quality values helps to deal with higher error rates towards the end of reads. Use option `--qtrim` to choose one of `TAIL`, `WIN`, and `BWA` as trimming mode. Additionaly, the quality score format has to be chosen. For example, to trim the 3' end until quality offset value 30 (corresponding to 63 in sanger format) or higher is reached, use the command:
+Trimming based on phred quality values helps to deal with higher error rates towards the end of reads. Use option `--qtrim` to choose one of `TAIL`, `WIN`, and `BWA` as trimming mode. Also the format of quality scores has to be chosen. For example, to trim the 3' end until quality offset value 30 (corresponding to 63 in sanger format) or higher is reached, use the command:
 
 		flexbar -r reads.fastq -q TAIL -qf i1.8 -qt 30
 
 #### Quality format
-Choose the quality score format for quality-based trimming of reads. Use option `--qtrim-format` to indicate the `fastq` file format. Supported quality scalings are:
+Choose the quality score format of fastq files with option `--qtrim-format` to indicate it for quality-based read trimming. Supported quality scalings are:
 
 * sanger
 * solexa
