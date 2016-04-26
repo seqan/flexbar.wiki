@@ -136,10 +136,11 @@ We have 1 mismatches in 6 bases. If we select an adapter-threshold of 1 error pe
 		flexbar -r reads.fasta -a adapters.fasta -at 2 -ao 6 -l ALL
 
 ### Alignment scoring
-The alignment scoring scheme can be adjusted for detection of barcodes and adapters separately. This includes match, mismatch and gap scores. For example, it could make sense to specify a larger score for gaps, when the data's sequencing platform has high indel error rates. See program options section for information on how to set them for barcodes or adapters. If the gap score is set to a value of -4 for example, it means that a gap's score corresponds to 4 mismatches and can be compensated by 4 matches:
+The scoring scheme can be adjusted separately for detection of barcodes and adapters. This includes alignment match, mismatch and gap scores, see program options page. For example, it could make sense to specify a larger score for gaps, when the data's sequencing platform has high indel error rates:
 
 		flexbar -r reads.fasta -a adapters.fasta --adapter-gap -4
 
+If the gap score is set to a value of -4, it means that the score of a gap corresponds to 4 mismatches and can be compensated by 4 matches.
 
 ## Filtering and trimming
 Flexbar provides several basic read filtering and trimming features.
@@ -185,7 +186,7 @@ Supported quality scalings are:
 The option `--fasta-output` forces the non-quality file format fasta for output. This option is suited if the input format is fastq, and fasta output is preferred. Furthermore, the length distribution of read output files can be inspected by setting the option `--length-dist`, which leads to the generation of a length distribution file for each read output file.
 
 ### Compressed output
-Ouput files of reads can be directly compressed by Flexbar with gzip or bzip2. The `.gz` and `.bz2` file ending is used for compressed output files. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature.
+Ouput files of reads can be directly compressed using gzip or bzip2. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature. The `.gz` and `.bz2` file ending is used for compressed files.
 
 ### Standard output
 It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file named by target and the ending `.log`. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
