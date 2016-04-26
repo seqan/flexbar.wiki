@@ -1,4 +1,4 @@
-### Processing steps
+### Processing steps of Flexbar 2.7
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 8 are active in standard settings.
 
@@ -7,14 +7,13 @@ Only step 1 and 8 are active in standard settings.
 3. Quality-based trimming from right side
 4. Barcode detection, removal and read separation
 5. Adapter detection and removal
-6. Quality-based trimming after removal only
+6. Quality-based trimming after removal instead
 7. Trimming of reads to certain length from right
 8. Filtering short sequencing reads
 
 
-### Usage of Flexbar 2.7
-
-Program usage on command-line:
+### Program usage
+Flexbar usage on command-line:
 
 		flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -207,6 +206,6 @@ Print the optimal sequence alignment for each read and the barcode or adapter wi
 #### Random sequence tags
 Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the `--random-tags` option, and the character N at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions are appended to the read name, separated by underscore.
 
-##### Further tagging
+#### Further tagging
 The `--number-tags` option triggers replacement of read name tags by an ascending number to save space. The `--removal-tags` option can be employed to tag reads for which adapter or barcode removal takes place.
 
