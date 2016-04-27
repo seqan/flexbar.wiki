@@ -107,7 +107,7 @@ The following illustrations explain the five different modes. When a barcode or 
 Options `--barcode-tail-length` and `--adapter-tail-length` can be used to modify the length of the tail mode region to be considered.
 
 #### Min-overlap
-The minimum required overlap for barcodes is set to their length per default and to 3 base-pairs for adapters. It can be a drawback to set `--min-overlap` too high, if adapters are mostly located at the end of reads. Therefore a low default value is used. To change this, try for example:
+The minimum required overlap for barcodes is set to their length per default and to 3 base-pairs for adapters. It can be a drawback to set `--adapter-min-overlap` too high, if adapters are mostly located at the end of reads. Therefore a low default value is used. To change this, try:
 
 		flexbar -r reads.fasta -a adapters.fasta -ao 5 -l ALL
 
@@ -130,7 +130,7 @@ The threshold parameters specifies how many mismatches and indels are allowed fo
        	       |||| |
 		-------CGTATT--
 
-We have 1 mismatches in 6 bases. If we select an adapter-threshold of 1 error per 10 bases, only 0.6 errors are allowed per 6 bases (the overlap). The adapter is not removed. By increasing the threshold to 2 we allow 1.2 errors per 6 bases and therefore the adapter gets removed. For min-overlap we choose 6 or lower. Otherwise the adapter never gets removed.
+There is 1 mismatches in 6 bases. If an `--adapter-threshold` of 1 error per 10 bases is selected, only 0.6 errors are allowed for an overlap of 6 bases. The adapter is not removed. By increasing the threshold to 2, we allow 1.2 errors per 6 bases and therefore the adapter gets removed. For min-overlap we choose 6 or lower. Otherwise the adapter never gets removed.
 
 		flexbar -r reads.fasta -a adapters.fasta -at 2 -ao 6 -l ALL
 
@@ -192,7 +192,7 @@ Ouput files of reads can be directly compressed using gzip or bzip2. Specify `GZ
 It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file named by target and the ending `.log`. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
 
 #### Single read output
-While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output.
+While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output. Option `--single-reads-paired` leads to integration of such single reads in pairs with symbol `N` for too short counterparts.
 
 
 ### Logging and tagging
