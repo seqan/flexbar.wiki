@@ -18,7 +18,7 @@ Flexbar usage on command-line:
 		flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 #### Input reads file
-Only one file with sequencing reads in fasta or fastq format is required as input. It should have one of the following filename extensions: `.fasta`, `.fa`, `.fastq`, and `.fq`. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads file.
+One file with sequencing reads in fasta or fastq format is required as input. It should have a `.fasta`, `.fa`, `.fastq`, or `.fq` filename extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
 
 #### Target prefix
 The prefix of target file names or paths can be set with the `--target` option. For example, the default target `flexbarOut` leads to the generation of files with this name and `.fasta` file ending in case of fasta input.
@@ -38,7 +38,7 @@ The wildcard character `N` can be used in barcodes and adapters to virtually mat
 Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta` one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal and resulting reads are written to the `output.fastq` file.
 
 #### Paired reads
-Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads:
+Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example:
 
 		flexbar -r reads_1.fastq -p reads_2.fastq [options]
 
