@@ -18,24 +18,26 @@ Flexbar usage on command-line:
 		flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 #### Input reads file
-One file with sequencing reads in fasta or fastq format is required as input. It should have a `.fasta`, `.fa`, `.fastq`, or `.fq` filename extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
+One file with sequencing reads in fasta or fastq format is required as input and specified with option `-r` or `--reads`. The file should have a `.fasta`, `.fa`, `.fastq`, or `.fq` extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
 
 #### Target prefix
-The prefix of target file names or paths can be set with the `--target` option. For example, the default target `flexbarOut` leads to the generation of files with this name and `.fasta` file ending in case of fasta input.
+The prefix of target file names or paths can be set with the `--target` option. For example, the default target `flexbarOut` leads to files with this name and `.fasta` ending in case of fasta input. The following program call generates a file with `output.fasta` as name:
+
+		flexbar -r reads.fasta -t output
 
 #### Barcodes and adapters
-To separate reads based on barcodes or to remove adapters from sequencing reads, specify barcodes or adapter(s). Create a fasta file containing barcodes or adapter sequences to be detected. Names (e.g. adapter1) can be chosen freely:
+To separate reads based on barcodes or to remove adapters from sequencing reads, specify barcodes or adapter(s). Create a fasta file containing barcodes or adapter sequences to be detected. Sequence names can be chosen freely but should not be the same:
 
 		>adapter1
 		TCGATTACGT
 		>adapter2
 		GGTAGTACGCTA
 
-The wildcard character `N` can be used in barcodes and adapters to virtually match all characters. Run Flexbar for removal of adapters, e.g. with 4 threads for parallel computation:
+The wildcard character `N` can be used in barcodes and adapters to virtually match all characters. Run Flexbar for removal of adapters, e.g. with 8 threads for parallel computation:
 
-		flexbar -r reads.fastq -a adapters.fasta -n 4 -t output
+		flexbar -r reads.fastq -a adapters.fasta -n 8
 
-Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta` one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal and resulting reads are written to the `output.fastq` file.
+Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta` one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal and resulting reads are written to the `flexbarOut.fastq` file.
 
 #### Paired reads
 Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example:
