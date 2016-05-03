@@ -18,10 +18,10 @@ Flexbar usage on command-line:
 		flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 #### Input reads file
-One file with sequencing reads in fasta or fastq format is required as input and specified with option `-r` or `--reads`. The file should have a `.fasta`, `.fa`, `.fastq`, or `.fq` extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
+One file with sequencing reads in fasta or fastq format is required as input. It can be specified with option `-r` or `--reads`. The file should have a `.fasta`, `.fa`, `.fastq`, or `.fq` extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
 
 #### Target prefix
-The prefix of target file names or paths can be set with the `--target` option. For example, the default target `flexbarOut` leads to files with this name and `.fasta` ending in case of fasta input. The following program call generates a file with `output.fasta` as name:
+The prefix of target file names or paths can be set using the `--target` option. For example, the default target `flexbarOut` leads to files based on this name and `.fasta` ending in case of fasta input. The following program call with another target generates a `output.fasta` file:
 
 		flexbar -r reads.fasta -t output
 
