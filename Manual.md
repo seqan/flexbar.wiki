@@ -1,4 +1,4 @@
-### Processing steps of Flexbar 2.7
+### Processing steps of Flexbar 3.0
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 8 are active in standard settings.
 
@@ -98,13 +98,13 @@ The following illustrations explain the five different modes. When a barcode or 
 
 ![](images/white_space.png) ![LEFT mode image](images/mode_left.png)
 
-`RIGHT_TAIL`: consider only last n bases of reads in alignment (default: barcode or adapter length)
+`RTAIL`: consider only last n bases of reads in alignment (default: barcode or adapter length)
 
-![](images/white_space.png) ![RIGHT_TAIL mode image](images/mode_right_tail.png)
+![](images/white_space.png) ![RTAIL mode image](images/mode_right_tail.png)
 
-`LEFT_TAIL`: use only first n bases, see also tail-length options (default: barcode or adapter length)
+`LTAIL`: use only first n bases, see also tail-length options (default: barcode or adapter length)
 
-![](images/white_space.png) ![LEFT_TAIL mode image](images/mode_left_tail.png)
+![](images/white_space.png) ![LTAIL mode image](images/mode_left_tail.png)
 
 Options `--barcode-tail-length` and `--adapter-tail-length` can be used to modify the length of the tail mode region to be considered.
 
