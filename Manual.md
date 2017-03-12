@@ -203,10 +203,10 @@ Flexbar serves logging and read tagging features for inspection of alignments, a
 #### Logging alignments
 Print the optimal sequence alignment for each read and the barcode or adapter with maximal score if it is valid. Choose either to view all such valid alignmnets `ALL` or only those being used for read modification by sequence removal `MOD`. A third option `TAB` can be selected for tabular output of alignment statistics. Usage example:
 
-		flexbar -r reads.fastq -a adapters.fasta --log-level ALL
+		flexbar -r reads.fastq -a adapters.fasta --align-log ALL
 
 #### Random sequence tags
-Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the `--random-tags` option, and the character N at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions are appended to the read name, separated by underscore.
+Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the `--random-tags` option, and the character `N` at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions are appended to the read name, separated by underscore.
 
 #### Further tagging
 The `--number-tags` option triggers replacement of read name tags by an ascending number to save space. The `--removal-tags` option can be employed to tag reads for which adapter or barcode removal takes place.
