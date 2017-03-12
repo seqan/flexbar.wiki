@@ -1,4 +1,4 @@
-### Usage of Flexbar 2.7
+### Usage of Flexbar 3.0
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -20,6 +20,8 @@ Input read files, output prefix name and multi-threading:
 
     -n, --threads NUM
           Number of threads to employ. Default: 1.
+    -N, --bundle NUM
+          Number of read pairs per thread. Default: 256.
     -t, --target STR
           Prefix for output file names or paths. Default: flexbarOut.
     -r, --reads FILE
@@ -37,13 +39,13 @@ Barcodes are detected, removed and guide the separation of reads:
     -br, --barcode-reads FILE
           Fasta/q file containing separate barcode reads for detection.
     -be, --barcode-trim-end STR
-          Type of detection, see section trim-end modes. Default: ANY.
+          Type of detection, see section trim-end modes. Default: LTAIL.
     -bn, --barcode-tail-length NUM
           Region size in tail trim-end modes. Default: barcode length.
     -bo, --barcode-min-overlap NUM
           Minimum overlap of barcode and read. Default: barcode length.
-    -bt, --barcode-threshold NUM
-          Allowed mismatches and gaps per overlap of 10. Default: 1.0.
+    -bt, --barcode-error-rate NUM
+          Error rate threshold for mismatches and gaps. Default: 0.1.
     -bk, --barcode-keep
           Keep barcodes within reads instead of removal.
     -bu, --barcode-unassigned
@@ -76,8 +78,8 @@ Adapter sequences are detected and removed if criteria are met:
           Skip restriction to pass read ends in right and left modes.
     -ao, --adapter-min-overlap NUM
           Minimum overlap of adapter and read for removal. Default: 3.
-    -at, --adapter-threshold NUM
-          Allowed mismatches and gaps per overlap of 10. Default: 3.0.
+    -at, --adapter-error-rate NUM
+          Error rate threshold for mismatches and gaps. Default: 0.1.
     -am, --adapter-match NUM
           Alignment match score. Default: 1.
     -ai, --adapter-mismatch NUM
@@ -116,7 +118,7 @@ Trim reads based on sequence quality scores:
 ### Output selection
 Select options for output file generation:
 
-    -o, --fasta-output
+    -f, --fasta-output
           Prefer non-quality format fasta for output.
     -z, --zip-output STR
           Direct compression of output files. One of GZ and BZ2.
@@ -132,10 +134,10 @@ Select options for output file generation:
 ### Logging and tagging
 Write alignments to log file or choose read tagging options:
 
-    -l, --log-level STR
+    -l, --align-log STR
           Print chosen read alignments. One of ALL, MOD, and TAB.
-    -f, --log-file
-          Always write program statistics to target log file.
+    -o, --stdout-log
+          Write statistics to console instead of target log file.
     -g, --removal-tags
           Tag reads that are subject to adapter or barcode removal.
     -e, --number-tags
@@ -149,6 +151,6 @@ Available trim-end modes for barcodes and adapters:
 * `ANY`: longer side of read remains after removal of overlap
 * `LEFT`: right side remains after removal, align <= read end
 * `RIGHT`: left part remains after removal, align >= read start
-* `LEFT_TAIL`: consider first n bases of reads in alignment
-* `RIGHT_TAIL`: use only last n bases, see tail-length options
+* `LTAIL`: consider first n bases of reads in alignment
+* `RTAIL`: use only last n bases, see tail-length options
 
