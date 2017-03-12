@@ -102,7 +102,7 @@ The following illustrations explain the five different modes. When a barcode or 
 
 ![](images/white_space.png) ![RTAIL mode image](images/mode_right_tail.png)
 
-`LTAIL`: use only first n bases, see tail-length options (default: barcode or adapter length)
+`LTAIL`: use only first n bases of reads (default: barcode or adapter length)
 
 ![](images/white_space.png) ![LTAIL mode image](images/mode_left_tail.png)
 
