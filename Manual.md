@@ -208,18 +208,18 @@ Print the optimal sequence alignment for each read and the barcode or adapter wi
 #### Random sequence tags
 Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the `--random-tags` option, and the character `N` at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions are appended to the read name, separated by underscore.
 
-Given the pattern `TGAGATNNNN` as barcode to describe composite barcodes and the following read:
+Given the pattern `TGAGATNNNN` to describe composite barcodes and the following read:
 
-		>read1
+		>read
 		TGAGATCGTTCAGTACGGCAATCGTATGCCGTCTTC
 
 The Flexbar command for extracting the random sequence tag is for example:
 
 		flexbar -r reads.fasta -b barcodes.fasta --random-tags
 
-The result would contain the read with the variable part of the barcode in the read name:
+The result contains the read with the variable part of the barcode in the read name:
 
-		>read1_CGTT
+		>read_CGTT
 		CAGTACGGCAATCGTATGCCGTCTTC
 
 #### Further tagging
