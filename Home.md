@@ -20,7 +20,7 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 * Compressed input and output file support
 * Extensive logging features, e.g. alignments
 * Galaxy tool definition available in Tool Shed
-* Multithreaded computation based on TBB library
+* Multi-threaded computation based on TBB library
 * SIMD parallelism for sequence alignments
 * Sequence analysis based on SeqAn library
 
