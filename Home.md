@@ -1,4 +1,4 @@
-![Flexbar logo](images/flexbar-logo.pdf)
+![Flexbar logo](images/flexbar-logo.png)
 
 ### Flexbar — flexible barcode and adapter removal
 
