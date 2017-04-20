@@ -1,3 +1,5 @@
+![Flexbar logo](images/flexbar-logo.png)
+
 ### Usage of Flexbar 3.0
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
