@@ -1,3 +1,5 @@
+![Flexbar logo](images/flexbar-logo.png)
+
 ### Processing steps of Flexbar 3.0
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 8 are active in standard settings.
