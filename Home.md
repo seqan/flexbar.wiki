@@ -1,4 +1,4 @@
-![Flexbar logo](images/flexbar-logo.png)
+![Flexbar logo](https://github.com/seqan/flexbar/wiki/images/flexbar-logo.png)
 
 ### Flexbar — flexible barcode and adapter removal
 
