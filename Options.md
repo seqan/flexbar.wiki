@@ -1,4 +1,4 @@
-![Flexbar logo](images/flexbar-logo.pdf)
+![Flexbar logo](images/flexbar-logo.png)
 
 ### Usage of Flexbar 3.0
 
