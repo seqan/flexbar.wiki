@@ -1,6 +1,6 @@
 ![Flexbar logo](https://github.com/seqan/flexbar/wiki/images/flexbar-logo.png)
 
-## Flexbar — flexible barcode and adapter removal
+## Flexbar – flexible barcode and adapter removal
 
 The program Flexbar preprocesses high-throughput sequencing data efficiently. It demultiplexes barcoded runs and removes adapter sequences. Moreover, trimming and filtering features are provided. Flexbar increases read mapping rates and improves genome as well as transcriptome assemblies. It supports next-generation sequencing data in fasta and fastq format, e.g. from Roche 454 and the Illumina platform.
 
@@ -10,6 +10,7 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 * [Galaxy tool page](https://toolshed.g2.bx.psu.edu/view/jtilman/flexbar)
 * [Contact jtroehr for support](https://github.com/jtroehr)
 * [View other SeqAn repositories](https://github.com/seqan)
+
 
 ### Program features
 
@@ -26,9 +27,14 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 * SIMD parallelism for sequence alignments
 * Sequence analysis based on SeqAn library
 
-### Reference
 
-Matthias Dodt, Johannes T. Roehr, Rina Ahmed, Christoph Dieterich: Flexbar — flexible barcode and adapter processing for next-generation sequencing platforms. Biology 2012, 1(3):895-905.
+### References
 
-See article on [PubMed](http://www.ncbi.nlm.nih.gov/pubmed/24832523).
+Johannes T. Roehr, Christoph Dieterich, Knut Reinert: Flexbar 3.0 – SIMD and multicore parallelization. Bioinformatics 2017.
+
+See article on [PubMed](https://www.ncbi.nlm.nih.gov/pubmed/28541403)
+
+Matthias Dodt, Johannes T. Roehr, Rina Ahmed, Christoph Dieterich: Flexbar – flexible barcode and adapter processing for next-generation sequencing platforms. Biology 2012.
+
+See article on [PubMed](https://www.ncbi.nlm.nih.gov/pubmed/24832523)
 
