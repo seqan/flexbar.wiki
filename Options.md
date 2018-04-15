@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Usage of Flexbar 3.0
+### Usage of Flexbar 3.1
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -47,7 +47,7 @@ Barcodes are detected, removed and guide the separation of reads:
     -bo, --barcode-min-overlap NUM
           Minimum overlap of barcode and read. Default: barcode length.
     -bt, --barcode-error-rate NUM
-          Error rate threshold for mismatches and gaps. Default: 0.1.
+          Error rate threshold for mismatches and gaps. Default: 0.0.
     -bk, --barcode-keep
           Keep barcodes within reads instead of removal.
     -bu, --barcode-unassigned
@@ -98,6 +98,12 @@ Filter and trim reads before and after processing barcodes and adapters:
           Trim given number of bases on 5' read end before detection.
     -y, --pre-trim-right NUM
           Trim specified number of bases on 3' end prior to detection.
+    -X, --post-trim-left-hps STR
+          Trim certain homopolymers on the left read end after removal.
+    -Y, --post-trim-right-hps STR
+          Trim certain homopolymers on the right read end after removal.
+    -Z, --post-trim-hps-length NUM
+          Minimum length of homopolymers at read ends. Default: 3.
     -k, --post-trim-length NUM
           Trim to specified read length from 3' end after removal.
     -m, --min-read-length NUM
@@ -144,8 +150,8 @@ Write alignments to log file or choose read tagging options:
           Tag reads that are subject to adapter or barcode removal.
     -e, --number-tags
           Replace read tags by ascending number to save space.
-    -d, --random-tags
-          Capture read sequence at barcode or adapter N positions.
+    -i, --umi-tags
+          Capture UMIs in reads at barcode or adapter N positions.
 
 ### Trim-end modes
 Available trim-end modes for barcodes and adapters:

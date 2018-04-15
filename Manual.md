@@ -1,17 +1,18 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Processing steps of Flexbar 3.0
+### Processing steps of Flexbar 3.1
 Flexbar conducts the following series of preprocessing steps.  
-Only step 1 and 8 are active in standard settings.
+Only step 1 and 9 are active in standard settings.
 
 1. Filtering reads with uncalled bases
 2. Trimming of bases on left or right end
-3. Quality-based trimming from right side
+3. Quality-based read trimming modes
 4. Barcode detection, removal and read separation
 5. Adapter detection and removal
-6. Quality-based trimming after removal instead
-7. Trimming of reads to certain length from right
-8. Filtering short sequencing reads
+6. Quality-based trimming only after removal
+7. Trimming of homopolymers at read ends
+8. Read trimming to certain length from right
+9. Filtering short sequencing reads
 
 
 ### Program usage
@@ -207,17 +208,17 @@ Print the optimal sequence alignment for each read and the barcode or adapter wi
 
 		flexbar -r reads.fastq -a adapters.fasta --align-log ALL
 
-#### Random sequence tags
-Random sequence tags in reads allow to recognize artifacts, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such random tags can be captured with Flexbar by specifying the `--random-tags` option, and the character `N` at barcode or adapter positions for which the read is supposed to contain the random sequence tag. The characters at these positions are appended to the read name, separated by underscore.
+#### Unique molecular identifiers
+Unique molecular identifiers (UMIs) are random sequence elements in reads that allow to recognize artifacts and errors, e.g. stemming from amplification by PCR during preparation of the sequencing library. Such UMIs can be captured with Flexbar by specifying the `--umi-tags` option and the character `N` at barcode or adapter positions for which the read is supposed to contain the random sequence. The characters at these positions are appended to the read name, separated by underscore.
 
-Given the barcode pattern `TGAGATNNNN` in the barcodes fasta file to describe composite barcodes and the following read in a fasta file with reads:
+Given the barcode pattern `TGAGATNNNN` in the barcodes fasta file to describe a composite barcode and the following read in a fasta file:
 
 		>read
 		TGAGATCGTTCAGTACGGCAATCGTATGCCGTCTTC
 
-A Flexbar command for extracting the random sequence tag is for example:
+A Flexbar command for extracting the UMI is for example:
 
-		flexbar -r reads.fasta -b barcodes.fasta --random-tags
+		flexbar -r reads.fasta -b barcodes.fasta --umi-tags
 
 The result contains the read with the variable part of the barcode in the read name:
 
