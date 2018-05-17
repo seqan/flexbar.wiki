@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Processing steps of Flexbar 3.1
+### Processing steps of Flexbar 3.2
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 9 are active in standard settings.
 
@@ -9,8 +9,8 @@ Only step 1 and 9 are active in standard settings.
 3. Quality-based read trimming modes
 4. Barcode detection, removal and read separation
 5. Adapter detection and removal
-6. Quality-based trimming only after removal
-7. Trimming of homopolymers at read ends
+6. Trimming of homopolymers at read ends
+7. Quality-based trimming only after removal
 8. Read trimming to certain length from right
 9. Filtering short sequencing reads
 
@@ -160,9 +160,9 @@ Trimming a fixed number of bases at left and right read ends is the next step, w
 		flexbar -r reads.fastq --pre-trim-left 5
 
 #### Trimming of homopolymers
-Specific homopolymers on the left or right end of reads can be trimmed. The following command trims for example poly(A) and poly(T) tails with a minimum length of 10 and error rate 0.1 on the right side of reads:
+Specific homopolymers on the left or right end of reads can be trimmed. The following command trims for example poly(A) or poly(T) tails with a minimum length of 10 and error rate 0.1 on the right side of reads:
 
-		flexbar -r reads.fastq --post-trim-right-hps AT --post-trim-hps-length 10
+		flexbar -r reads.fastq --htrim-right AT --htrim-min-length 10 --htrim-error-rate 0.1
 
 #### Trimming to read length
 Reads can be trimmed to a certain length by cutting the right side. This step comes after barcoding and adapter removal. It is suited for cases where tools in the downstream analysis require a maximal or even an exact length of reads. For example, to cut the rigth side of reads such that reads are not longer than 50 bases, issue the following command:
