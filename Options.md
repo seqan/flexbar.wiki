@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Usage of Flexbar 3.1
+### Usage of Flexbar 3.2
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -20,115 +20,133 @@ Information on software:
 ### Basic parameters
 Input read files, output prefix name and multi-threading:
 
-    -n, --threads NUM
+    -n, --threads INTEGER
           Number of threads to employ. Default: 1.
-    -N, --bundle NUM
+    -N, --bundle INTEGER
           Number of read pairs per thread. Default: 256.
-    -t, --target STR
+    -t, --target OUTPUT_PREFIX
           Prefix for output file names or paths. Default: flexbarOut.
-    -r, --reads FILE
+    -r, --reads INPUT_FILE
           Fasta/q file or stdin (-) with reads that may contain barcodes.
-    -p, --reads2 FILE
+    -p, --reads2 INPUT_FILE
           Second input file of paired reads, gz and bz2 files supported.
+    -i, --interleaved
+          Interleaved format for first input set with paired reads.
 
 ### Barcode detection
 Barcodes are detected, removed and guide the separation of reads:
 
-    -b, --barcodes FILE
+    -b, --barcodes INPUT_FILE
           Fasta file with barcodes for demultiplexing, may contain N.
-    -b2, --barcodes2 FILE
+    -b2, --barcodes2 INPUT_FILE
           Additional barcodes file for second read set in paired mode.
-    -br, --barcode-reads FILE
+    -br, --barcode-reads INPUT_FILE
           Fasta/q file containing separate barcode reads for detection.
-    -be, --barcode-trim-end STR
-          Type of detection, see section trim-end modes. Default: LTAIL.
-    -bn, --barcode-tail-length NUM
-          Region size in tail trim-end modes. Default: barcode length.
-    -bo, --barcode-min-overlap NUM
+    -bo, --barcode-min-overlap INTEGER
           Minimum overlap of barcode and read. Default: barcode length.
-    -bt, --barcode-error-rate NUM
+    -bt, --barcode-error-rate DOUBLE
           Error rate threshold for mismatches and gaps. Default: 0.0.
+    -be, --barcode-trim-end STRING
+          Type of detection, see section trim-end modes. Default: LTAIL.
+    -bn, --barcode-tail-length INTEGER
+          Region size in tail trim-end modes. Default: barcode length.
     -bk, --barcode-keep
           Keep barcodes within reads instead of removal.
     -bu, --barcode-unassigned
           Include unassigned reads in output generation.
-    -bm, --barcode-match NUM
+    -bm, --barcode-match INTEGER
           Alignment match score. Default: 1.
-    -bi, --barcode-mismatch NUM
+    -bi, --barcode-mismatch INTEGER
           Alignment mismatch score. Default: -1.
-    -bg, --barcode-gap NUM
+    -bg, --barcode-gap INTEGER
           Alignment gap score. Default: -9.
 
 ### Adapter removal
 Adapter sequences are detected and removed if criteria are met:
 
-    -a, --adapters FILE
+    -a, --adapters INPUT_FILE
           Fasta file with adapters for removal that may contain N.
-    -a2, --adapters2 FILE
+    -a2, --adapters2 INPUT_FILE
           File with extra adapters for second read set in paired mode.
-    -as, --adapter-seq STR
+    -as, --adapter-seq STRING
           Single adapter sequence as alternative to adapters option.
-    -ar, --adapter-read-set STR
-          Consider only single read set for adapters. One of 1 and 2.
-    -ac, --adapter-revcomp
-          Consider also reverse complement of each adapter in search.
-    -ae, --adapter-trim-end STR
-          Type of removal, see section trim-end modes. Default: RIGHT.
-    -an, --adapter-tail-length NUM
-          Region size for tail trim-end modes. Default: adapter length.
-    -ad, --adapter-relaxed
-          Skip restriction to pass read ends in right and left modes.
-    -ao, --adapter-min-overlap NUM
+    -ao, --adapter-min-overlap INTEGER
           Minimum overlap of adapter and read for removal. Default: 3.
-    -at, --adapter-error-rate NUM
+    -at, --adapter-error-rate DOUBLE
           Error rate threshold for mismatches and gaps. Default: 0.1.
-    -am, --adapter-match NUM
+    -ae, --adapter-trim-end STRING
+          Type of removal, see section trim-end modes. Default: RIGHT.
+    -an, --adapter-tail-length INTEGER
+          Region size for tail trim-end modes. Default: adapter length.
+    -ax, --adapter-relaxed
+          Skip restriction to pass read ends in right and left modes.
+    -ac, --adapter-revcomp STRING
+          Include reverse complements of adapters. One of ON and ONLY.
+    -ad, --adapter-revcomp-end STRING
+          Use different trim-end for reverse complement of adapters.
+    -ar, --adapter-read-set STRING
+          Consider only single read set for adapters. One of 1 and 2.
+    -ay, --adapter-cycles INTEGER
+          Number of adapter removal cycles. Default: 1.
+    -am, --adapter-match INTEGER
           Alignment match score. Default: 1.
-    -ai, --adapter-mismatch NUM
+    -ai, --adapter-mismatch INTEGER
           Alignment mismatch score. Default: -1.
-    -ag, --adapter-gap NUM
+    -ag, --adapter-gap INTEGER
           Alignment gap score. Default: -6.
 
 ### Filtering and trimming
 Filter and trim reads before and after processing barcodes and adapters:
 
-    -u, --max-uncalled NUM
+    -u, --max-uncalled INTEGER
           Allowed uncalled bases N for each read. Default: 0.
-    -x, --pre-trim-left NUM
+    -x, --pre-trim-left INTEGER
           Trim given number of bases on 5' read end before detection.
-    -y, --pre-trim-right NUM
+    -y, --pre-trim-right INTEGER
           Trim specified number of bases on 3' end prior to detection.
-    -X, --post-trim-left-hps STR
-          Trim certain homopolymers on the left read end after removal.
-    -Y, --post-trim-right-hps STR
-          Trim certain homopolymers on the right read end after removal.
-    -Z, --post-trim-hps-length NUM
-          Minimum length of homopolymers at read ends. Default: 3.
-    -k, --post-trim-length NUM
+    -k, --post-trim-length INTEGER
           Trim to specified read length from 3' end after removal.
-    -m, --min-read-length NUM
+    -m, --min-read-length INTEGER
           Minimum read length to remain after removal. Default: 18.
 
 ### Quality-based trimming
 Trim reads based on sequence quality scores:
 
-    -q, --qtrim STR
+    -q, --qtrim STRING
           Quality-based trimming mode. One of TAIL, WIN, and BWA.
-    -qf, --qtrim-format STR
+    -qf, --qtrim-format STRING
           Quality format. One of sanger, solexa, i1.3, i1.5, and i1.8.
-    -qt, --qtrim-threshold NUM
+    -qt, --qtrim-threshold INTEGER
           Minimum quality as threshold for trimming. Default: 20.
-    -qw, --qtrim-win-size NUM
+    -qw, --qtrim-win-size INTEGER
           Region size for sliding window approach. Default: 5.
     -qa, --qtrim-post-removal
           Perform quality-based trimming after removal steps.
+
+### Trimming of homopolymers
+Trim specific homopolymers at read ends:
+
+    -X, --htrim-left STRING
+          Trim certain homopolymers on left read end after removal.
+    -Y, --htrim-right STRING
+          Trim certain homopolymers on right read end after removal.
+    -M, --htrim-min-length INTEGER
+          Minimum length of homopolymers at read ends. Default: 3.
+    -L, --htrim-max-length INTEGER
+          Maximum length of homopolymers at read ends.
+    -F, --htrim-max-first
+          Max length of homopolymers only for first type.
+    -T, --htrim-error-rate DOUBLE
+          Error rate threshold for mismatches. Default: 0.1.
+    -A, --htrim-adapter
+          Trim only in case of adapter removal on same side.
 
 ### Output selection
 Select options for output file generation:
 
     -f, --fasta-output
           Prefer non-quality format fasta for output.
-    -z, --zip-output STR
+    -z, --zip-output STRING
           Direct compression of output files. One of GZ and BZ2.
     -1, --stdout-reads
           Write reads to stdout, tagged and interleaved if needed.
@@ -142,7 +160,7 @@ Select options for output file generation:
 ### Logging and tagging
 Write alignments to log file or choose read tagging options:
 
-    -l, --align-log STR
+    -l, --align-log STRING
           Print chosen read alignments. One of ALL, MOD, and TAB.
     -o, --stdout-log
           Write statistics to console instead of target log file.
@@ -150,7 +168,7 @@ Write alignments to log file or choose read tagging options:
           Tag reads that are subject to adapter or barcode removal.
     -e, --number-tags
           Replace read tags by ascending number to save space.
-    -i, --umi-tags
+    -d, --umi-tags
           Capture UMIs in reads at barcode or adapter N positions.
 
 ### Trim-end modes
