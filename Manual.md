@@ -199,14 +199,14 @@ The option `--fasta-output` forces the non-quality file format fasta for output.
 Ouput files of reads can be directly compressed using gzip or bzip2. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature. The `.gz` and `.bz2` file ending is used.
 
 #### Standard output
-It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics that usually uses stdout is written to a file named by target and the ending `.log`. When barcode based separation of reads is being conducted, read tags get extended by corresponding barcode tags separated by underscore. Paired reads are written in interleaved format.
+It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics can not be written to stdout of course. When barcode based separation of reads is being conducted, read names get extended by corresponding barcode names separated by underscore. Paired reads are written in interleaved format.
 
 #### Single read output
 While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output. Option `--single-reads-paired` leads to integration of such single reads in pairs with symbol `N` for too short counterparts.
 
 
 ### Logging and tagging
-Flexbar serves logging and read tagging features for inspection of alignments, and to facilitate downstream data analysis. For example, random sequence tags which allows to recognize artifacts that stem from library amplification are supported.
+Flexbar serves logging and read tagging features for inspection of alignments, and to facilitate downstream data analysis. For example, unique molecular identifiers which allows to recognize artifacts that stem from library amplification by PCR are supported.
 
 #### Logging alignments
 Print the optimal sequence alignment for each read and the barcode or adapter with maximal score if it is valid. Choose either to view all such valid alignmnets `ALL` or only those being used for read modification by sequence removal `MOD`. A third option `TAB` can be selected for tabular output of alignment statistics. Usage example:
