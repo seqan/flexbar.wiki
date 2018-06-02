@@ -60,7 +60,7 @@ Per default the minimum overlap for read pairs is 40. The option `-av` can be us
 	  TCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATCAA   1st read
 	AATCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATC     reverse complement of 2nd read
 
-Without pair overlap detection the short adapter sequences AA with 2 nucleotides at the reads ends would not be removed because the minimum adapter overlap is 3 in default settings. If the pair overlap detection is turned to `ON` and an overlap between paired reads is observed with an overhang at the ends, the minimum adapter overlap is decreased to 1 for the alignment of adapters. There are also other pair overlap detection modes, `SHORT` for example:
+Without pair overlap detection the short adapter sequence overhangs `AA` with 2 nucleotides at the read ends would not be removed because the minimum adapter overlap is 3 in default settings. If the pair overlap detection is turned `ON` and an overlap between paired reads is observed with an overhang at the ends, the minimum adapter overlap is decreased to 1 for the alignment of adapters. Now the adapter overhangs can be removed. There are also other pair overlap detection modes, `SHORT` for example:
 
 	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap SHORT
 
