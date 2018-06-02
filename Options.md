@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Usage of Flexbar 3.2
+### Usage of Flexbar 3.3
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -15,7 +15,7 @@ Information on software:
     -v, --versions
           Print Flexbar and SeqAn version numbers.
     -c, --cite
-          Show program reference for citation.
+          Show program references for citation.
 
 ### Basic parameters
 Input read files, output prefix name and multi-threading:
@@ -71,7 +71,7 @@ Adapter sequences are detected and removed if criteria are met:
     -as, --adapter-seq STRING
           Single adapter sequence as alternative to adapters option.
     -ao, --adapter-min-overlap INTEGER
-          Minimum overlap of adapter and read for removal. Default: 3.
+          Minimum overlap for removal without pair overlap. Default: 3.
     -at, --adapter-error-rate DOUBLE
           Error rate threshold for mismatches and gaps. Default: 0.1.
     -ae, --adapter-trim-end STRING
@@ -83,7 +83,11 @@ Adapter sequences are detected and removed if criteria are met:
     -ac, --adapter-revcomp STRING
           Include reverse complements of adapters. One of ON and ONLY.
     -ad, --adapter-revcomp-end STRING
-          Use different trim-end for reverse complement of adapters.
+          Use different trim-end for reverse complements of adapters.
+    -ap, --adapter-pair-overlap STRING
+          Overlap detection of paired reads. One of ON, SHORT, and ONLY.
+    -av, --adapter-min-poverlap INTEGER
+          Minimum overlap of paired reads for detection. Default: 40.
     -ar, --adapter-read-set STRING
           Consider only single read set for adapters. One of 1 and 2.
     -ay, --adapter-cycles INTEGER
@@ -127,15 +131,17 @@ Trim reads based on sequence quality scores:
 Trim specific homopolymers at read ends:
 
     -X, --htrim-left STRING
-          Trim certain homopolymers on left read end after removal.
+          Trim specific homopolymers on left read end after removal.
     -Y, --htrim-right STRING
           Trim certain homopolymers on right read end after removal.
     -M, --htrim-min-length INTEGER
           Minimum length of homopolymers at read ends. Default: 3.
+    -I, --htrim-min-length2 INTEGER
+          Minimum length for homopolymers specified after first one.
     -L, --htrim-max-length INTEGER
-          Maximum length of homopolymers at read ends.
+          Maximum length of homopolymers on left and right read end.
     -F, --htrim-max-first
-          Max length of homopolymers only for first type.
+          Apply maximum length of homopolymers only for first one.
     -T, --htrim-error-rate DOUBLE
           Error rate threshold for mismatches. Default: 0.1.
     -A, --htrim-adapter
