@@ -2,7 +2,7 @@
 
 ### Processing steps of Flexbar 3.3
 Flexbar conducts the following series of preprocessing steps.  
-Only step 1 and 9 are active in standard settings.
+Only step 1 and 10 are active in standard settings.
 
 1.  Filtering reads with uncalled bases
 2.  Trimming of bases on left or right end
