@@ -1,18 +1,19 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Processing steps of Flexbar 3.2
+### Processing steps of Flexbar 3.3
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 9 are active in standard settings.
 
-1. Filtering reads with uncalled bases
-2. Trimming of bases on left or right end
-3. Quality-based read trimming modes
-4. Barcode detection, removal and read separation
-5. Adapter detection and removal
-6. Trimming of homopolymers at read ends
-7. Quality-based trimming only after removal
-8. Read trimming to certain length from right
-9. Filtering short sequencing reads
+1.  Filtering reads with uncalled bases
+2.  Trimming of bases on left or right end
+3.  Quality-based read trimming modes
+4.  Barcode detection, removal and read separation
+5.  Overlap detection for paired reads
+6.  Adapter detection and removal
+7.  Trimming of homopolymers at read ends
+8.  Quality-based trimming only after removal
+9.  Read trimming to certain length from right
+10. Filtering short sequencing reads
 
 
 ### Program usage
