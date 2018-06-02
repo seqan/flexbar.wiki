@@ -17,9 +17,11 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 * Demultiplexing of barcoded sequencing runs
 * Detection and removal of adapter sequences
 * Exact global alignment with free end-gaps
-* Paired reads and separate barcode reads
-* Wildcard N for barcodes and adapters
 * Basic read filtering and trimming features
+* Paired reads and separate barcode reads
+* Trimming of homopolymers at read ends
+* Wildcard N for barcodes and adapters
+* Extraction of unique molecular identifiers
 * Compressed input and output file support
 * Extensive logging features, e.g. alignments
 * Galaxy tool definition available in Tool Shed
