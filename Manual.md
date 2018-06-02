@@ -46,9 +46,25 @@ Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `a
 #### Paired reads
 Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example:
 
-	flexbar -r reads_1.fastq -p reads_2.fastq [options]
+	flexbar -r reads1.fastq -p reads2.fastq [options]
 
 Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` with processed reads are created.
+
+#### Pair overlap detection
+It is recommended to activate the pair overlap detection for adapter removal in case of standard paired-end libraries. This increases the sensitivity by removing also very short parts of adapters if a sufficient overlap is recognized for a pair. Note that this method considerably increases the runtime of the program. The standard form to activate this method is for example:
+
+	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap ON
+
+Per default the minimum overlap for read pairs is 40. The option `-av` can be used to set it to another value. The first read of each read pair is aligned to the reverse complement of the second read to detect if a read-through into adapters occured:
+
+	  TCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATCAA   1st read
+	AATCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATC     reverse complement of 2nd read
+
+Without pair overlap detection the short adapter sequences AA with 2 nucleotides at the reads ends would not be removed because the minimum adapter overlap is 3 in default settings. If the pair overlap detection is turned to `ON` and an overlap between paired reads is observed with an overhang at the ends, the minimum adapter overlap is decreased to 1 for the alignment of adapters. There are also other pair overlap detection modes, `SHORT` for example:
+
+	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap SHORT
+
+This option leads to direct trimming if the overhang is shorter than the minimum adapter overlap without requirement of an adapter match. This is useful to be more robust towards errors in these short adapter sequence overhangs. The third pair overlap detection mode is `ONLY`. It can be used even without specification of known adapters. This mode leads to direct trimming of the overhangs at read ends if an overlap is detected for a pair without any limitations. This mode is not recommended because large sequences that do not stem from adapters could be trimmed in certain situations.
 
 #### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
@@ -88,7 +104,7 @@ Parameters for detection and removal of barcodes as well as adapters:
 #### Trim-end modes
 The options `--barcode-trim-end` and `--adapter-trim-end` are important. They specify the barcode or adapter positioning within the read and which part of the read gets removed.
 
-The following illustrations explain the five different modes. When a barcode or adapter aligns in agreement with the threshold and min-overlap, it could still be rejected due to restriction by trim-end mode. <span style="color:#FF0000">Red</span> indicates a non-valid match and no removal of sequence from the read. <span style="color:#4876FF">Blue</span> indicates removal of corresponding read sequence. <span style="color:#4CBB17">Green</span> highlights the remaining sequence of the read after removal. The aligned barcode or adapter sequence is depicted by Xs.
+The following illustrations explain the five different modes. When a barcode or adapter aligns in agreement with the threshold and min-overlap, it could still be rejected due to restriction by trim-end mode. <span style="color:#FF0000">Red</span> indicates a non-valid match and no removal of sequence from the read. <span style="color:#4876FF">Blue</span> indicates removal of corresponding read sequence. <span style="color:#4CBB17">Green</span> highlights the remaining sequence of the read after removal. The aligned barcode or adapter is depicted by Xs.
 
 `ANY`: longer side of read remains after removal of overlap
 
@@ -112,7 +128,7 @@ The following illustrations explain the five different modes. When a barcode or 
 
 Options `--barcode-tail-length` and `--adapter-tail-length` can be used to modify the length of the tail mode region to be considered.
 
-#### Min-overlap
+#### Minimum overlap
 The minimum required overlap for barcodes is set to their length per default and to 3 base-pairs for adapters. It can be a drawback to set `--adapter-min-overlap` too high, if adapters are mostly located at the end of reads. Therefore a low default value is used. To change this, try:
 
 	flexbar -r reads.fasta -a adapters.fasta -ao 5 -l ALL
