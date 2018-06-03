@@ -64,7 +64,7 @@ Without pair overlap detection the short adapter sequence overhangs `AA` with 2 
 
 	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap SHORT
 
-This option leads to direct trimming if the overhang is shorter than the minimum adapter overlap without requirement of an adapter match. This is useful to be more robust towards errors in these short adapter sequence overhangs. The third pair overlap detection mode is `ONLY`. It can be used even without specification of known adapters. This mode leads to direct trimming of the overhangs at read ends if an overlap is detected for a pair without any limitations. This mode is not recommended because large sequences that do not stem from adapters could be trimmed in certain situations.
+This option leads to direct trimming if the overhang is shorter than the minimum adapter overlap without requirement of an adapter match. This is useful to be more robust towards errors in these short adapter sequence overhangs. The third pair overlap detection mode is `ONLY`. It can be used even without specification of known adapters. This mode leads to direct trimming of the overhangs at read ends if an overlap is detected for a pair without any limitations. This mode is not recommended because long sequences that do not stem from adapters could be trimmed in certain situations.
 
 #### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
@@ -77,7 +77,7 @@ This generates an output file for each barcode being contained in the barcode fa
 	flexbarOut_barcodeB.fastq
 	...
 
-Unassigned reads are not part of the output per default. The switch `--barcode-unassigned` changes this behaviour and leads to the generation of separate output files for unassigned reads.
+Unassigned reads are not part of the output per default. The switch `--barcode-unassigned` changes this behaviour and leads to generation of output files for unassigned reads.
 
 #### Separate barcode reads
 Illumina produces two output files for single barcoded and three for paired-end barcoded runs:
@@ -202,9 +202,9 @@ Choose the quality score format of fastq files with option `--qtrim-format` to i
 
 * sanger
 * solexa
-* i1.3 (illumina)
-* i1.5 (as i1.3)
-* i1.8 (as sanger)
+* i1.3 (illumina 1.3)
+* i1.5 (same as i1.3)
+* i1.8 (same as sanger)
 
 #### After removal steps
 Quality-based trimming is performed before barcode and adapter processing steps per default. Use option `--qtrim-post-removal` in case you prefer to apply it after these steps instead.
