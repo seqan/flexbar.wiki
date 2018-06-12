@@ -44,27 +44,11 @@ The wildcard character `N` can be used in barcodes and adapters to virtually mat
 Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta` one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal and resulting reads are written to the `flexbarOut.fastq` file.
 
 #### Paired reads
-Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example:
+Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example adapter removal with pair overlap detection:
 
-	flexbar -r reads1.fastq -p reads2.fastq [options]
+	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fasta -ap ON
 
-Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` with processed reads are created.
-
-#### Pair overlap detection
-It is recommended to activate the pair overlap detection for adapter removal in case of standard paired-end libraries. This increases the sensitivity by removing also very short parts of adapters if a sufficient overlap is recognized for a pair. Note that this method considerably increases the runtime of the program. The standard form to activate this method is for example:
-
-	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap ON
-
-Per default the minimum overlap for read pairs is 40. The option `-av` can be used to set it to another value. The first read of each read pair is aligned to the reverse complement of the second read to detect if a read-through into adapters occured:
-
-	  TCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATCAA   1st read
-	AATCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATC     reverse complement of 2nd read
-
-Without pair overlap detection the short adapter sequence overhangs `AA` with 2 nucleotides at the read ends would not be removed because the minimum adapter overlap is 3 in default settings. If the pair overlap detection is turned `ON` and an overlap between paired reads is observed with an overhang at the ends, the minimum adapter overlap is decreased to 1 for the alignment of adapters. Now the adapter overhangs can be removed. There are also other pair overlap detection modes, `SHORT` for example:
-
-	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap SHORT
-
-This option leads to direct trimming if the overhang is shorter than the minimum adapter overlap without requirement of an adapter match. This is useful to be more robust towards errors in these short adapter sequence overhangs. The third pair overlap detection mode is `ONLY`. It can be used even without specification of known adapters. This mode leads to direct trimming of the overhangs at read ends if an overlap is detected for a pair without any limitations. This mode is not recommended because long sequences that do not stem from adapters could be trimmed in certain situations.
+Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` with processed reads are created. It is recommended to turn on the pair overlap detection for adapter removal in case of standard paired-end libraries, see section pair overlap detection below.
 
 #### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
@@ -162,6 +146,23 @@ The scoring scheme can be adjusted separately for detection of barcodes and adap
 	flexbar -r reads.fasta -a adapters.fasta --adapter-gap -4
 
 If the gap score is set to a value of -4, the score of a gap corresponds to 4 mismatches and can be compensated by 4 matches.
+
+#### Pair overlap detection
+It is recommended to activate the pair overlap detection for adapter removal in case of standard paired-end libraries. This increases the sensitivity by removing also very short parts of adapters if a sufficient overlap is recognized for a pair. Note that this method considerably increases the runtime of the program. The standard form to activate this method is for example:
+
+	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap ON
+
+Per default the minimum overlap for read pairs is 40. The option `-av` can be used to set it to another value. The first read of each read pair is aligned to the reverse complement of the second read to detect if a read-through into adapters occured:
+
+	  TCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATCAA   1st read
+	AATCAGGGCAATACACAAGGACACGCAATACACAGGGGACCCATC     reverse complement of 2nd read
+
+Without pair overlap detection the short adapter sequence overhangs `AA` with 2 nucleotides at the read ends would not be removed because the minimum adapter overlap is 3 in default settings. If the pair overlap detection is turned `ON` and an overlap between paired reads is observed with an overhang at the ends, the minimum adapter overlap is decreased to 1 for the alignment of adapters. Now the adapter overhangs can be removed. There are also other pair overlap detection modes, `SHORT` for example:
+
+	flexbar -r reads1.fastq -p reads2.fastq -a adapters.fa -ap SHORT
+
+This option leads to direct trimming if the overhang is shorter than the minimum adapter overlap without requirement of an adapter match. This is useful to be more robust towards errors in these short adapter sequence overhangs. The third pair overlap detection mode is `ONLY`. It can be used even without specification of known adapters. This mode leads to direct trimming of the overhangs at read ends if an overlap is detected for a pair without any limitations. This mode is not recommended because long sequences that do not stem from adapters could be trimmed in certain situations.
+
 
 ### Filtering and trimming
 Flexbar provides several basic read filtering and trimming features.
