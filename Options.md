@@ -4,7 +4,7 @@
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
-Information on software:
+### Software information
 
     -h, --help
           Display the help message.
