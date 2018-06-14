@@ -1,7 +1,7 @@
 ## Flexbar manual
 
 * [Processing steps](Manual#processing-steps-of-flexbar-33)
-* [Program usage](Manual#program-usage)
+* [Basic usage](Manual#program-usage)
    * [Input reads file](Manual#input-reads-file)
    * [Target prefix](Manual#target-prefix)
    * [Barcodes and adapters](Manual#barcodes-and-adapters)
@@ -32,3 +32,13 @@
    * [Unique molecular identifiers](Manual#unique-molecular-identifiers)
    * [Further tagging](Manual#further-tagging)
 * [Options](Options)
+   * [Usage](Options#usage-of-flexbar-33)
+   * [Basic parameters](Options#basic-parameters)
+   * [Barcode detection](Options#barcode-detection)
+   * [Adapter removal](Options#adapter-removal)
+   * [Filtering and trimming](Options#filtering-and-trimming)
+   * [Quality-based trimming](Options#quality-based-trimming)
+   * [Trimming of homopolymers](Options#trimming-of-homopolymers)
+   * [Output selection](Options#output-selection)
+   * [Logging and tagging](Options#logging-and-tagging)
+   * [Trim-end modes](Options#trim-end-modes)
