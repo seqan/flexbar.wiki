@@ -16,10 +16,8 @@ Only step 1 and 10 are active in standard settings.
 10. Filtering short sequencing reads
 
 
-Table of Contents
-=================
+### Table of contents
 
-* [Processing steps of Flexbar 3.3](#processing-steps-of-flexbar-33)
 * [Program usage](#program-usage)
    * [Input reads file](#input-reads-file)
    * [Target prefix](#target-prefix)
