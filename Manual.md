@@ -16,6 +16,42 @@ Only step 1 and 10 are active in standard settings.
 10. Filtering short sequencing reads
 
 
+Table of Contents
+=================
+
+	* [Processing steps of Flexbar 3.3](#processing-steps-of-flexbar-33)
+	* [Program usage](#program-usage)
+	   * [Input reads file](#input-reads-file)
+	   * [Target prefix](#target-prefix)
+	   * [Barcodes and adapters](#barcodes-and-adapters)
+	   * [Paired reads](#paired-reads)
+	   * [Barcoded reads](#barcoded-reads)
+	   * [Separate barcode reads](#separate-barcode-reads)
+	* [Detection parameters](#detection-parameters)
+	   * [Trim-end modes](#trim-end-modes)
+	   * [Minimum overlap](#minimum-overlap)
+	   * [Error rate](#error-rate)
+	   * [Alignment scoring](#alignment-scoring)
+	   * [Pair overlap detection](#pair-overlap-detection)
+	* [Filtering and trimming](#filtering-and-trimming)
+	   * [Filtering uncalled bases](#filtering-uncalled-bases)
+	   * [Trimming of read ends](#trimming-of-read-ends)
+	   * [Trimming of homopolymers](#trimming-of-homopolymers)
+	   * [Trimming to read length](#trimming-to-read-length)
+	   * [Filtering short reads](#filtering-short-reads)
+	* [Quality-based trimming](#quality-based-trimming)
+	   * [Quality format](#quality-format)
+	   * [After removal steps](#after-removal-steps)
+	* [Output selection](#output-selection)
+	   * [Compressed output](#compressed-output)
+	   * [Standard output](#standard-output)
+	   * [Single read output](#single-read-output)
+	* [Logging and tagging](#logging-and-tagging)
+	   * [Logging alignments](#logging-alignments)
+	   * [Unique molecular identifiers](#unique-molecular-identifiers)
+	   * [Further tagging](#further-tagging)
+
+
 ### Program usage
 Flexbar usage on command-line:
 
@@ -117,7 +153,7 @@ The minimum required overlap for barcodes is set to their length per default and
 
 	flexbar -r reads.fasta -a adapters.fasta -ao 5 -l ALL
 
-Assume a simple adapter like AAAAAA and a min-overlap of 5. The adapter would be recognized in the following read:
+Assume a simple adapter like `AAAAAA` and a min-overlap of 5. The adapter would be recognized in the following read:
 
 	TCGAAAAAAGCGTGTTT
 	   ||||||
@@ -138,7 +174,7 @@ The error rate parameters determine how many mismatches and indels are allowed f
 
 There is 1 mismatches in 6 bases. If an `--adapter-error-rate` of 0.1 is selected, only 0.6 errors are allowed for an overlap of 6 bases. The adapter is not removed. By increasing the threshold to 0.2, we allow 1.2 errors per 6 bases and therefore the adapter gets removed:
 
-	flexbar -r reads.fasta -a adapters.fasta --adapter-error-rate 0.2 -l ALL
+	flexbar -r reads.fasta -a adapters.fasta --adapter-error-rate 0.2
 
 #### Alignment scoring
 The scoring scheme can be adjusted separately for detection of barcodes and adapters. This includes alignment match, mismatch and gap scores, see program options page. For example, it could make sense to specify a larger score for gaps, when the data's sequencing platform has high indel error rates:
