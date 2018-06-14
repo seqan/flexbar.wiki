@@ -16,7 +16,7 @@ Only step 1 and 10 are active in standard settings.
 10. Filtering short sequencing reads
 
 
-### Program usage
+### Basic usage
 Flexbar usage on command-line:
 
 	flexbar -r reads [-b barcodes] [-a adapters] [options]
