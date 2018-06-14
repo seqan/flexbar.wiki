@@ -9,7 +9,7 @@ The program Flexbar preprocesses high-throughput sequencing data efficiently. It
 * [Download and setup](https://github.com/seqan/flexbar#download)
 * [Galaxy tool page](https://toolshed.g2.bx.psu.edu/view/jtilman/flexbar)
 * [Contact jtroehr for support](https://github.com/jtroehr)
-* [View other SeqAn repositories](https://github.com/seqan)
+* [Other SeqAn repositories](https://github.com/seqan)
 
 
 ### Program features
