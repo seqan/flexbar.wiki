@@ -31,3 +31,4 @@
    * [Logging alignments](Manual#logging-alignments)
    * [Unique molecular identifiers](Manual#unique-molecular-identifiers)
    * [Further tagging](Manual#further-tagging)
+* [Options](Options)
