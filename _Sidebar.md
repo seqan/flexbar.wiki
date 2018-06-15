@@ -1,7 +1,7 @@
 ## Flexbar manual
 
 * [Processing steps](Manual#processing-steps-of-flexbar-33)
-* [Basic usage](Manual#program-usage)
+* [Basic usage](Manual#basic-usage)
    * [Input reads file](Manual#input-reads-file)
    * [Target prefix](Manual#target-prefix)
    * [Barcodes and adapters](Manual#barcodes-and-adapters)
