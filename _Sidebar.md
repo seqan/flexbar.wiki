@@ -32,7 +32,6 @@
    * [Unique molecular identifiers](Manual#unique-molecular-identifiers)
    * [Further tagging](Manual#further-tagging)
 * [Options](Options)
-   * [Software information](Options#software-information)
    * [Basic parameters](Options#basic-parameters)
    * [Barcode detection](Options#barcode-detection)
    * [Adapter removal](Options#adapter-removal)
