@@ -41,4 +41,3 @@
    * [Trimming of homopolymers](Options#trimming-of-homopolymers)
    * [Output selection](Options#output-selection)
    * [Logging and tagging](Options#logging-and-tagging)
-   * [Trim-end modes](Options#trim-end-modes)
