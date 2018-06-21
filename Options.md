@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Usage of Flexbar 3.3
+### Usage of Flexbar 3.4
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -10,6 +10,8 @@ Options for information on the software:
           Display the help message.
     -hh, --full-help
           Display the help message with advanced options.
+         --version-check STRING
+          Update notifications. One of ON and OFF.
     -hm, --man-help
           Print advanced options as man document.
     -v, --versions
@@ -23,7 +25,9 @@ Input read files, output prefix name and multi-threading:
     -n, --threads INTEGER
           Number of threads to employ. Default: 1.
     -N, --bundle INTEGER
-          Number of read pairs per thread. Default: 256.
+          Number of (paired) reads per thread. Default: 256.
+    -M, --bundles INTEGER
+          Process only certain number of bundles for testing.
     -t, --target OUTPUT_PREFIX
           Prefix for output file names or paths. Default: flexbarOut.
     -r, --reads INPUT_FILE
@@ -44,9 +48,9 @@ Barcodes are detected, removed and guide the separation of reads:
           Fasta/q file containing separate barcode reads for detection.
     -bo, --barcode-min-overlap INTEGER
           Minimum overlap of barcode and read. Default: barcode length.
-    -bt, --barcode-error-rate DOUBLE
+    -be, --barcode-error-rate DOUBLE
           Error rate threshold for mismatches and gaps. Default: 0.0.
-    -be, --barcode-trim-end STRING
+    -bt, --barcode-trim-end STRING
           Type of detection, see section trim-end modes. Default: LTAIL.
     -bn, --barcode-tail-length INTEGER
           Region size in tail trim-end modes. Default: barcode length.
@@ -70,24 +74,26 @@ Adapter sequences are detected and removed if criteria are met:
           File with extra adapters for second read set in paired mode.
     -as, --adapter-seq STRING
           Single adapter sequence as alternative to adapters option.
+    -aa, --adapter-preset STRING
+          One of TruSeq, SmallRNA, Methyl, Ribo, Nextera, and NexteraMP.
     -ao, --adapter-min-overlap INTEGER
           Minimum overlap for removal without pair overlap. Default: 3.
-    -at, --adapter-error-rate DOUBLE
+    -ae, --adapter-error-rate DOUBLE
           Error rate threshold for mismatches and gaps. Default: 0.1.
-    -ae, --adapter-trim-end STRING
+    -at, --adapter-trim-end STRING
           Type of removal, see section trim-end modes. Default: RIGHT.
     -an, --adapter-tail-length INTEGER
           Region size for tail trim-end modes. Default: adapter length.
     -ax, --adapter-relaxed
           Skip restriction to pass read ends in right and left modes.
-    -ac, --adapter-revcomp STRING
-          Include reverse complements of adapters. One of ON and ONLY.
-    -ad, --adapter-revcomp-end STRING
-          Use different trim-end for reverse complements of adapters.
     -ap, --adapter-pair-overlap STRING
           Overlap detection of paired reads. One of ON, SHORT, and ONLY.
     -av, --adapter-min-poverlap INTEGER
           Minimum overlap of paired reads for detection. Default: 40.
+    -ac, --adapter-revcomp STRING
+          Include reverse complements of adapters. One of ON and ONLY.
+    -ad, --adapter-revcomp-end STRING
+          Use different trim-end for reverse complements of adapters.
     -ar, --adapter-read-set STRING
           Consider only single read set for adapters. One of 1 and 2.
     -ay, --adapter-cycles INTEGER
@@ -130,21 +136,21 @@ Trim reads based on sequence quality scores:
 ### Trimming of homopolymers
 Trim specific homopolymers at read ends:
 
-    -X, --htrim-left STRING
+    -hl, --htrim-left STRING
           Trim specific homopolymers on left read end after removal.
-    -Y, --htrim-right STRING
+    -hr, --htrim-right STRING
           Trim certain homopolymers on right read end after removal.
-    -M, --htrim-min-length INTEGER
+    -hi, --htrim-min-length INTEGER
           Minimum length of homopolymers at read ends. Default: 3.
-    -I, --htrim-min-length2 INTEGER
+    -h2, --htrim-min-length2 INTEGER
           Minimum length for homopolymers specified after first one.
-    -L, --htrim-max-length INTEGER
+    -hx, --htrim-max-length INTEGER
           Maximum length of homopolymers on left and right read end.
-    -F, --htrim-max-first
+    -hf, --htrim-max-first
           Apply maximum length of homopolymers only for first one.
-    -T, --htrim-error-rate DOUBLE
+    -he, --htrim-error-rate DOUBLE
           Error rate threshold for mismatches. Default: 0.1.
-    -A, --htrim-adapter
+    -ha, --htrim-adapter
           Trim only in case of adapter removal on same side.
 
 ### Output selection
@@ -156,6 +162,10 @@ Select options for output file generation:
           Direct compression of output files. One of GZ and BZ2.
     -1, --stdout-reads
           Write reads to stdout, tagged and interleaved if needed.
+    -R, --output-reads OUTPUT_FILE
+          Output file for reads instead of target prefix usage.
+    -D, --output-reads2 OUTPUT_FILE
+          Output file for reads2 instead of target prefix usage.
     -j, --length-dist
           Generate length distribution for read output files.
     -s, --single-reads
@@ -169,7 +179,9 @@ Write alignments to log file or choose read tagging options:
     -l, --align-log STRING
           Print chosen read alignments. One of ALL, MOD, and TAB.
     -o, --stdout-log
-          Write statistics to console instead of target log file.
+          Write statistics to stdout instead of target log file.
+    -O, --output-log OUTPUT_FILE
+          Output file for logging instead of target prefix usage.
     -g, --removal-tags
           Tag reads that are subject to adapter or barcode removal.
     -e, --number-tags
