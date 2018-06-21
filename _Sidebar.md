@@ -6,6 +6,7 @@
    * [Target prefix](Manual#target-prefix)
    * [Barcodes and adapters](Manual#barcodes-and-adapters)
    * [Paired reads](Manual#paired-reads)
+   * [Adapter removal presets](Manual#adapter-removal-presets)
    * [Barcoded reads](Manual#barcoded-reads)
    * [Separate barcode reads](Manual#separate-barcode-reads)
 * [Detection parameters](Manual#detection-parameters)
