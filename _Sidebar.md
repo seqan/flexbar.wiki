@@ -1,6 +1,6 @@
-## Flexbar manual
+## Flexbar manual 3.4
 
-* [Processing steps](Manual#processing-steps-of-flexbar-33)
+* [Processing steps](Manual#processing-steps-of-flexbar-34)
 * [Basic usage](Manual#basic-usage)
    * [Input reads file](Manual#input-reads-file)
    * [Target prefix](Manual#target-prefix)
