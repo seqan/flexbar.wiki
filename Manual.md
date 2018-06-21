@@ -64,6 +64,9 @@ Presets for Illumina adapter removal:
 * `Nextera`: Nextera, AmpliSeq, and TruSight
 * `NexteraMP`: Nextera Mate Pair
 
+Adapter sequences for presets are based on recommendations by Illumina, see [website](https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html).  
+Oligonucleotide sequences © 2018 Illumina, Inc. All rights reserved.
+
 #### Barcoded reads
 To detect barcodes within reads, specify a barcodes file when running Flexbar:
 
