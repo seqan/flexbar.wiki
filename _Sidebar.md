@@ -27,6 +27,7 @@
 * [Output selection](Manual#output-selection)
    * [Compressed output](Manual#compressed-output)
    * [Standard output](Manual#standard-output)
+   * [Output read files](Manual#output-read-files)
    * [Single read output](Manual#single-read-output)
 * [Logging and tagging](Manual#logging-and-tagging)
    * [Logging alignments](Manual#logging-alignments)
