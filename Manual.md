@@ -22,7 +22,7 @@ Flexbar usage on command-line:
 	flexbar -r reads [-b barcodes] [-a adapters] [options]
 
 #### Input reads file
-One file with sequencing reads in fasta or fastq format is required as input. It can be specified with option `-r` or `--reads`. The file should have a `.fasta`, `.fa`, `.fastq`, or `.fq` extension. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
+One file with sequencing reads in fasta or fastq format is required as input. It can be specified with option `-r` or `--reads`. The file should have a `.fasta`, `.fa`, `.fastq`, or `.fq` extension. For read files in fastq format, the endings `.txt` and `.dat` are also accepted. Files that are compressed with gzip or bzip2 are supported and should end with `.gz` or `.bz2`. Reads can also be passed via standard input by using a minus sign `-` as reads filename.
 
 #### Target prefix
 The prefix of target file names or paths can be set using the `--target` option. For example, the default target `flexbarOut` leads to files based on this name and `.fasta` ending in case of fasta input. The following program call with another target generates a `output.fasta` file:
@@ -235,6 +235,9 @@ Ouput files of reads can be directly compressed using gzip or bzip2. Specify `GZ
 
 #### Standard output
 It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. If barcode based separation of reads is being conducted, read names get extended by barcode names separated by underscore. Paired reads are written in interleaved format.
+
+#### Output read files
+If barcode detection is not conducted, the output read files can be specified with options `--output-reads` and `--output-reads2` instead of using the prefix of the target option. This is useful for workflow system or if you want to set the file path explicitly. The files should have a `.fasta`, `.fa`, `.fastq`, `.fq`, or `.dat` extension.
 
 #### Single read output
 While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output. Option `--single-reads-paired` leads to integration of such single reads in pairs with symbol `N` for too short counterparts.
