@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Processing steps of Flexbar 3.3
+### Processing steps of Flexbar 3.4
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 10 are active in standard settings.
 
@@ -217,7 +217,7 @@ The option `--fasta-output` forces the non-quality file format fasta for output.
 Ouput files of reads can be directly compressed using gzip or bzip2. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature. The `.gz` and `.bz2` file ending is used.
 
 #### Standard output
-It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. In this case, the Flexbar output of parameters and statistics can not be written to stdout of course. When barcode based separation of reads is being conducted, read names get extended by corresponding barcode names separated by underscore. Paired reads are written in interleaved format.
+It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. If barcode based separation of reads is being conducted, read names get extended by barcode names separated by underscore. Paired reads are written in interleaved format.
 
 #### Single read output
 While processing paired reads, it is possible to run into the situation that only one of the two reads of a pair is shorter than the specified minimal read length. In this case Flexbar discards also the single read that is not too short in order to keep the two files of paired reads in sync. The `--single-reads` option can be used to write these long enough single reads to separate files without loosing consistency for paired read output. Option `--single-reads-paired` leads to integration of such single reads in pairs with symbol `N` for too short counterparts.
