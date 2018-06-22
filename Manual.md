@@ -82,6 +82,8 @@ This generates an output file for each barcode being contained in the barcode fa
 
 Unassigned reads are not part of the output per default. The switch `--barcode-unassigned` changes this behaviour and leads to generation of output files for unassigned reads.
 
+Barcodes that are specified in a fasta file with option `-b` or `--barcodes` are only searched in the first reads file for paired reads. In case of paired-end data sets with dual barcodes, i.e. reads in both sets are barcoded, one should use the option `--barcodes2` to define the barcodes that are used for the second reads file.
+
 #### Separate barcode reads
 Illumina produces two output files for single barcoded and three for paired-end barcoded runs:
 
