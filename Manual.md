@@ -50,7 +50,7 @@ Flexbar processes paired reads and outputs consistent read files after processin
 
 Output files `flexbarOut_1.fastq` and `flexbarOut_2.fastq` with processed reads are created. It is recommended to turn on the pair overlap detection for adapter removal in case of standard paired-end libraries, see section pair overlap detection below.
 
-Adapters in the fasta file that is specified with option `-a` or `--adapters` are searched in both read files of paired reads in default settings. Often certain adapters occure only in the first read set and others in the second read set. In this case, one should specify a second fasta file with adapters with the `--adapters2` option. Adapters that are specifies with `--adapters` are then only searched in the first read set and those specified with `--adapters2` are only searched in the second reads file.
+Adapters in the fasta file specified with option `-a` or `--adapters` are searched in both read files of paired reads in default settings. Often certain adapters occure only in the first read set and others in the second set. In this case, one should specify a second adapters file with the `--adapters2` option. Adapters that are passed with `--adapters` are then only searched in the first read set and those specified with `--adapters2` only in the second reads file.
 
 #### Adapter removal presets
 Several adapter presets for Illumina libraries are included in Flexbar. For example, select the `TruSeq` preset for standard TruSeq adapters and specify two read files for paired reads. If a preset is chosen, a separate file with adapters is not needed for removal. It is recommended to turn on the pair overlap detection for standard paired-end libraries:
