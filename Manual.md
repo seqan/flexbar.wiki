@@ -238,7 +238,9 @@ The option `--fasta-output` forces the non-quality file format fasta for output.
 Output files of reads can be directly compressed using gzip or bzip2. Specify `GZ` or `BZ2` with option `--zip-output` to enable this feature. The `.gz` and `.bz2` file ending is used.
 
 #### Standard output
-It is possible to send reads to standard output instead of files by setting option `--stdout-reads`. If barcode based separation of reads is being conducted, read names get extended by barcode names separated by underscore. Paired reads are written in interleaved format.
+It is possible to send reads to standard output instead of files by setting option `--stdout-reads` or `-1`. If barcode based separation of reads is being conducted, read names get extended by barcode names separated by underscore. Paired reads are written in interleaved format. This can also be used to pipe multiple Flexbar runs without writing intermediate files, for example:
+
+	flexbar -r r1.fq -p r2.fq -a al.fa -at LEFT -1 | flexbar -r - -i -a ar.fa -at RIGHT
 
 #### Output read files
 If barcode detection is not performed, the output read files can be specified with options `--output-reads` and `--output-reads2` instead of using the prefix of the target option. This is useful for workflow system or if you want to set the file path explicitly. The files should have a `.fasta`, `.fa`, `.fastq`, `.fq`, or `.dat` extension.
