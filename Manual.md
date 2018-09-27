@@ -41,7 +41,7 @@ The wildcard character `N` can be used in barcodes and adapters to match all cha
 
 	flexbar -r reads.fastq -a adapters.fasta -n 8
 
-Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta`, one by one based on global alignment. For each read, the highest scoring valid alignment is employed for adapter removal and resulting reads are written to the `flexbarOut.fastq` file.
+Flexbar aligns each read from `reads.fastq` to the adapter sequences found in `adapters.fasta`, one by one based on global alignment. For each read, the highest scoring alignment if valid is employed for adapter removal and resulting reads are written to the `flexbarOut.fastq` file.
 
 #### Paired reads
 Flexbar processes paired reads and outputs consistent read files after processing. Single reads that are left over, can be written to an extra file. To use paired reads, specify two input files in same format that are in correct order for paired reads, for example adapter removal with pair overlap detection:
