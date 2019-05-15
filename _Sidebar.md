@@ -1,4 +1,4 @@
-## Flexbar manual 3.4
+## Flexbar manual 3.5
 
 * [Processing steps](Manual#processing-steps-of-flexbar-34)
 * [Basic usage](Manual#basic-usage)
