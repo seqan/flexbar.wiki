@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Processing steps of Flexbar 3.4
+### Processing steps of Flexbar 3.5
 Flexbar conducts the following series of preprocessing steps.  
 Only step 1 and 10 are active in standard settings.
 
