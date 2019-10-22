@@ -1,6 +1,6 @@
 ![Flexbar logo](images/flexbar-logo.png)
 
-### Usage of Flexbar 3.4
+### Usage of Flexbar 3.5
 
     flexbar -r reads [-b barcodes] [-a adapters] [options]
 
@@ -36,6 +36,8 @@ Input read files, output prefix name and multi-threading:
           Second input file of paired reads, gz and bz2 files supported.
     -i, --interleaved
           Interleaved format for first input set with paired reads.
+    -I, --iupac
+          Accept iupac symbols in reads and convert to N if not ATCG.
 
 ### Barcode detection
 Barcodes are detected, removed and guide the separation of reads:
@@ -94,8 +96,12 @@ Adapter sequences are detected and removed if criteria are met:
           Include reverse complements of adapters. One of ON and ONLY.
     -ad, --adapter-revcomp-end STRING
           Use different trim-end for reverse complements of adapters.
+    -ab, --adapter-add-barcode
+          Add reverse complement of detected barcode to adapters.
     -ar, --adapter-read-set STRING
           Consider only single read set for adapters. One of 1 and 2.
+    -ak, --adapter-trimmed-out STRING
+          Modify that trimmed reads are kept. One of OFF and ONLY.
     -ay, --adapter-cycles INTEGER
           Number of adapter removal cycles. Default: 1.
     -am, --adapter-match INTEGER
@@ -164,7 +170,7 @@ Select options for output file generation:
           Write reads to stdout, tagged and interleaved if needed.
     -R, --output-reads OUTPUT_FILE
           Output file for reads instead of target prefix usage.
-    -D, --output-reads2 OUTPUT_FILE
+    -P, --output-reads2 OUTPUT_FILE
           Output file for reads2 instead of target prefix usage.
     -j, --length-dist
           Generate length distribution for read output files.
